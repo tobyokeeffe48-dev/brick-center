@@ -3,813 +3,869 @@
 <html lang="en">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>The Brick Center</title>
-
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>The Brick Center | LEGO Collection</title>
 <style>
 :root {
-  --red:#d71920;
-  --yellow:#ffcf00;
-  --dark:#151515;
-  --panel:#242424;
-  --text:#f5f5f5;
-  --muted:#aaa;
+  --bg:#090b10;
+  --panel:#141923;
+  --panel2:#1b2230;
+  --red:#ed2634;
+  --yellow:#ffd43b;
+  --white:#f5f6fa;
+  --muted:#929bad;
+  --line:#293142;
+  --green:#43d69a;
 }
-* {box-sizing:border-box}
+*{box-sizing:border-box}
 body {
-  margin:0;
-  background:var(--dark);
-  color:var(--text);
-  font-family:Arial,sans-serif;
+  margin:0;background:
+  radial-gradient(ellipse at 10% 0%,#40101855,transparent 38%),
+  radial-gradient(ellipse at 100% 30%,#25345b33,transparent 35%),
+  var(--bg);
+  color:var(--white);font-family:Arial,Helvetica,sans-serif;
+  min-height:100vh;
 }
+button,input,select,textarea{font:inherit}
+button{cursor:pointer}
+button:disabled{opacity:.5;cursor:not-allowed}
 header {
-  background:linear-gradient(120deg,#a90000,var(--red));
-  padding:22px 15px;
-  text-align:center;
-  border-bottom:5px solid var(--yellow);
+  position:relative;overflow:hidden;
+  padding:24px 20px 20px;
+  background:linear-gradient(110deg,#690d18,#d7192d 55%,#87101c);
+  border-bottom:3px solid var(--yellow);
 }
-header h1 {
-  margin:0;
-  font-size:clamp(28px,5vw,44px);
-  color:var(--yellow);
-  text-shadow:2px 3px #500;
+header:after {
+  content:"";position:absolute;width:250px;height:250px;
+  border:35px solid #ffffff0c;border-radius:50%;
+  right:5%;top:-150px;
 }
-header p {margin:8px 0 0}
-.banner {
-  text-align:center;
-  padding:10px;
-  background:#302500;
-  color:var(--yellow);
-  font-weight:bold;
+.header-inner {
+  max-width:1400px;margin:auto;display:flex;
+  align-items:center;justify-content:space-between;gap:15px;
+  position:relative;z-index:1;
 }
-main {
-  max-width:1200px;
-  margin:auto;
-  padding:20px;
+.brand{display:flex;align-items:center;gap:13px}
+.brand-icon {
+  width:52px;height:52px;border-radius:15px;
+  display:grid;place-items:center;background:var(--yellow);
+  color:#171717;font-size:29px;box-shadow:0 5px 0 #9b6900;
 }
-button {
-  background:var(--red);
-  color:white;
-  border:0;
-  border-radius:7px;
-  padding:11px 16px;
-  cursor:pointer;
-  font-weight:bold;
-  margin:4px;
+.brand h1{margin:0;font-size:clamp(23px,4vw,36px);letter-spacing:1px}
+.brand p{margin:5px 0 0;color:#ffe5e5;font-size:13px}
+.header-right{text-align:right;font-size:12px;color:#ffe5e5}
+.header-right strong{display:block;color:var(--yellow);font-size:14px}
+#loginScreen {
+  max-width:420px;margin:70px auto;padding:28px;
+  background:var(--panel);border:1px solid var(--line);
+  border-top:4px solid var(--yellow);border-radius:18px;
+  text-align:center;box-shadow:0 20px 70px #0008;
 }
-button:hover {filter:brightness(1.15)}
-button.yellow {background:var(--yellow);color:#171717}
-button.grey {background:#555}
-button.danger {background:#9c1717}
-input,select {
-  width:100%;
-  padding:12px;
-  border-radius:7px;
-  border:1px solid #555;
-  background:#303030;
-  color:white;
-  margin:6px 0 12px;
-  font-size:15px;
+#loginScreen h2{color:var(--yellow)}
+#app{display:none}
+.shell{max-width:1450px;margin:auto;padding:20px}
+.layout{display:grid;grid-template-columns:235px minmax(0,1fr);gap:20px}
+.sidebar {
+  background:#111722;border:1px solid var(--line);
+  border-radius:17px;padding:14px;height:max-content;
+  position:sticky;top:15px;
 }
-label {font-weight:bold}
+.side-label {
+  color:#687489;font-size:10px;font-weight:bold;
+  letter-spacing:1.8px;padding:14px 10px 7px;
+}
+.nav-btn {
+  width:100%;display:flex;align-items:center;gap:11px;
+  text-align:left;background:transparent;color:#b7c0ce;
+  border:1px solid transparent;padding:12px;border-radius:10px;
+  margin:2px 0;font-weight:bold;
+}
+.nav-btn:hover,.nav-btn.active {
+  background:linear-gradient(100deg,#9e182555,#ed263422);
+  border-color:#ed263455;color:white;
+}
+.nav-btn .ico{width:23px;text-align:center;font-size:17px}
+.nav-btn.active .ico{color:var(--yellow)}
+.main-content{min-width:0}
+.topline {
+  display:flex;justify-content:space-between;align-items:center;
+  gap:12px;margin:0 0 18px;flex-wrap:wrap;
+}
+.welcome h2{margin:0;font-size:24px}
+.welcome p{margin:5px 0;color:var(--muted);font-size:13px}
+.pill {
+  display:inline-flex;align-items:center;gap:7px;
+  padding:8px 11px;border:1px solid var(--line);
+  background:#111722;border-radius:30px;color:#c6d0df;font-size:12px;
+}
+.dot{width:7px;height:7px;background:var(--green);border-radius:50%}
+.btn {
+  border:0;border-radius:9px;padding:11px 15px;
+  background:var(--red);color:white;font-weight:bold;
+  transition:.18s;box-shadow:0 3px 0 #7d101a;
+}
+.btn:hover{filter:brightness(1.15);transform:translateY(-1px)}
+.btn.yellow{background:var(--yellow);color:#171717;box-shadow:0 3px 0 #9b7600}
+.btn.ghost{background:#252e3d;box-shadow:none;border:1px solid var(--line)}
+.btn.green{background:#16875f;box-shadow:0 3px 0 #07533a}
+.btn.small{padding:8px 10px;font-size:12px}
+.btn.danger{background:#85202b;box-shadow:none}
+.cards {
+  display:grid;grid-template-columns:repeat(4,minmax(0,1fr));
+  gap:13px;margin:15px 0 22px;
+}
+.stat {
+  background:linear-gradient(145deg,#1b2331,#111722);
+  border:1px solid var(--line);border-radius:15px;
+  padding:17px;position:relative;overflow:hidden;
+}
+.stat:after {
+  content:"";position:absolute;width:80px;height:80px;
+  border-radius:50%;right:-30px;top:-30px;background:#ffffff08;
+}
+.stat .symbol{font-size:20px}
+.stat .number{font-size:29px;font-weight:800;margin:12px 0 4px}
+.stat .caption{color:var(--muted);font-size:12px}
+.stat.red .number{color:#ff6670}
+.stat.yellow .number{color:var(--yellow)}
+.stat.green .number{color:var(--green)}
+.stat.blue .number{color:#7bb9ff}
+.panel {
+  background:linear-gradient(145deg,#171e2a,#111722);
+  border:1px solid var(--line);border-radius:16px;
+  padding:18px;margin-bottom:17px;min-width:0;
+}
+.panel-head {
+  display:flex;justify-content:space-between;align-items:center;
+  gap:10px;margin-bottom:15px;flex-wrap:wrap;
+}
+.panel-head h3{margin:0;font-size:16px}
+.panel-head p{margin:5px 0 0;color:var(--muted);font-size:12px}
 .section-title {
-  border-left:5px solid var(--yellow);
-  padding-left:12px;
-  margin:25px 0 15px;
+  display:flex;justify-content:space-between;align-items:center;
+  gap:10px;margin:22px 0 13px;flex-wrap:wrap;
 }
+.section-title h2{font-size:20px;margin:0}
+.muted{color:var(--muted)}
+.small-text{font-size:12px;color:var(--muted)}
 .grid {
-  display:grid;
-  grid-template-columns:repeat(auto-fill,minmax(180px,1fr));
-  gap:15px;
+  display:grid;grid-template-columns:repeat(auto-fill,minmax(175px,1fr));
+  gap:14px;
 }
 .theme-card {
-  background:var(--panel);
-  border-radius:12px;
-  overflow:hidden;
-  cursor:pointer;
-  border:2px solid #383838;
+  background:#171e2a;border:1px solid var(--line);
+  border-radius:14px;overflow:hidden;cursor:pointer;
   transition:.2s;
 }
-.theme-card:hover {
-  transform:translateY(-4px);
-  border-color:var(--yellow);
-}
+.theme-card:hover{transform:translateY(-4px);border-color:var(--yellow);box-shadow:0 12px 30px #0005}
 .theme-card img {
-  width:100%;
-  height:135px;
-  object-fit:contain;
-  background:#333;
+  width:100%;height:125px;object-fit:contain;background:#222a37;
 }
-.theme-card h3 {
-  margin:0;
-  padding:13px 8px;
-  text-align:center;
-  color:var(--yellow);
-}
+.theme-card h3{font-size:14px;margin:0;padding:12px 12px 5px}
+.theme-card p{font-size:11px;color:var(--muted);padding:0 12px 12px;margin:0}
 .set-card {
-  background:var(--panel);
-  border-radius:10px;
-  overflow:hidden;
-  border:1px solid #444;
+  background:#171e2a;border:1px solid var(--line);
+  border-radius:14px;overflow:hidden;min-width:0;
 }
 .set-card img {
-  width:100%;
-  height:175px;
-  object-fit:contain;
-  background:#333;
+  width:100%;height:165px;object-fit:contain;background:#222a37;
 }
-.set-info {padding:13px}
-.set-info h3 {margin:0 0 8px}
-.set-info p {margin:5px 0;color:#ccc;font-size:14px}
-.location {
-  color:var(--yellow)!important;
-  font-weight:bold;
+.set-info{padding:13px}
+.set-info h3{font-size:14px;margin:0 0 9px;line-height:1.4}
+.set-info p{font-size:12px;color:#b4bfce;margin:5px 0}
+.set-info .loc{color:var(--yellow);font-weight:bold}
+.set-actions{display:flex;flex-wrap:wrap;gap:5px;margin-top:11px}
+.set-actions .btn{flex:1}
+.toolbar{display:flex;align-items:center;gap:9px;flex-wrap:wrap;margin:12px 0}
+.field {
+  background:#0e141e;border:1px solid #354054;color:white;
+  padding:12px;border-radius:9px;width:100%;outline:none;
 }
-.toolbar {
-  display:flex;
-  gap:8px;
-  flex-wrap:wrap;
-  align-items:center;
-  margin:15px 0;
+.field:focus{border-color:var(--yellow);box-shadow:0 0 0 2px #ffd43b22}
+.toolbar .field{flex:1;min-width:180px}
+label{display:block;font-size:12px;color:#c5ccda;font-weight:bold;margin:12px 0 5px}
+textarea.field{min-height:75px;resize:vertical}
+.chart-row{display:grid;grid-template-columns:125px 1fr 35px;gap:9px;align-items:center;margin:12px 0;font-size:12px}
+.bar-bg{height:10px;background:#293243;border-radius:20px;overflow:hidden}
+.bar{height:100%;border-radius:20px;background:linear-gradient(90deg,var(--red),var(--yellow))}
+.storage-list{display:grid;grid-template-columns:repeat(auto-fill,minmax(160px,1fr));gap:12px}
+.storage-card {
+  padding:16px;background:#1c2533;border:1px solid #354054;
+  border-radius:13px;cursor:pointer;text-align:left;color:white;
 }
-.toolbar input {flex:1;min-width:180px}
-.hidden {display:none!important}
-.modal {
-  position:fixed;
-  inset:0;
-  background:#000c;
-  display:flex;
-  align-items:center;
-  justify-content:center;
-  padding:15px;
-  z-index:10;
-}
-.modal-content {
-  background:#252525;
-  border:2px solid var(--yellow);
-  border-radius:12px;
-  padding:22px;
-  width:100%;
-  max-width:460px;
-  max-height:90vh;
-  overflow:auto;
-}
-.modal-content h2 {margin-top:0;color:var(--yellow)}
-#loginScreen {
-  max-width:420px;
-  margin:65px auto;
-  padding:25px;
-  background:var(--panel);
-  border:2px solid var(--yellow);
-  border-radius:12px;
-  text-align:center;
-}
-#loginScreen h2 {color:var(--yellow)}
-#app {display:none}
-#status {
-  color:#a8e6a8;
-  font-size:13px;
-  margin:8px 0;
-}
+.storage-card:hover{border-color:var(--yellow)}
+.storage-card .box-icon{font-size:25px}
+.storage-card strong{display:block;margin:9px 0 4px}
+.storage-card span{font-size:12px;color:var(--muted)}
 .empty {
-  padding:30px;
-  background:var(--panel);
-  text-align:center;
-  border-radius:10px;
-  color:#bbb;
+  background:#141b26;border:1px dashed #455168;
+  padding:28px;text-align:center;border-radius:13px;
+  color:var(--muted);grid-column:1/-1;
 }
-footer {
-  text-align:center;
-  padding:25px;
-  color:#888;
+.empty strong{display:block;color:white;margin-bottom:7px}
+.tag{display:inline-block;padding:4px 7px;border-radius:5px;background:#333e50;color:#dce3ed;font-size:10px}
+.tag.yellow{background:#5a4814;color:#ffe48b}
+.tag.green{background:#104b3a;color:#8df0c5}
+.hidden{display:none!important}
+.modal {
+  position:fixed;inset:0;background:#000b;z-index:20;
+  display:flex;align-items:center;justify-content:center;padding:15px;
 }
-@media(max-width:500px) {
-  main {padding:12px}
-  .grid {grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
-  .theme-card img {height:105px}
-  .set-card img {height:125px}
-  button {padding:10px 12px}
+.modal-box {
+  width:100%;max-width:490px;max-height:92vh;overflow:auto;
+  background:#171e2a;border:1px solid #4b566a;
+  border-top:4px solid var(--yellow);border-radius:16px;padding:21px;
+  box-shadow:0 20px 80px #000b;
+}
+.modal-box h2{margin:0 0 7px;color:var(--yellow)}
+.modal-box .sub{color:var(--muted);font-size:12px;margin:0 0 15px}
+.modal-actions{display:flex;gap:8px;margin-top:18px;flex-wrap:wrap}
+.modal-actions button{flex:1}
+#status{font-size:12px;color:var(--green);margin:8px 0}
+footer{text-align:center;color:#667185;padding:25px;font-size:11px}
+.mobile-menu{display:none}
+.instruction-link{color:#ffe17a;text-decoration:none;font-size:12px}
+.instruction-link:hover{text-decoration:underline}
+@media(max-width:900px){
+ .layout{grid-template-columns:1fr}
+ .sidebar{position:static;display:flex;overflow-x:auto;gap:4px;padding:8px}
+ .side-label{display:none}
+ .nav-btn{width:auto;white-space:nowrap;margin:0;padding:10px}
+ .cards{grid-template-columns:repeat(2,minmax(0,1fr))}
+}
+@media(max-width:520px){
+ .shell{padding:12px}
+ header{padding:17px 12px}
+ .brand-icon{width:43px;height:43px}
+ .header-right{display:none}
+ .cards{gap:9px}
+ .stat{padding:13px}
+ .stat .number{font-size:24px}
+ .grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:9px}
+ .theme-card img{height:95px}
+ .set-card img{height:115px}
+ .set-info{padding:9px}
+ .set-info h3{font-size:12px}
+ .set-actions .btn{font-size:10px;padding:8px 5px}
+ .chart-row{grid-template-columns:90px 1fr 25px}
 }
 </style>
 </head>
-
 <body>
 
 <header>
-  <h1>🧱 THE BRICK CENTER 🧱</h1>
-  <p>Your personal LEGO collection</p>
+ <div class="header-inner">
+  <div class="brand">
+   <div class="brand-icon">🧱</div>
+   <div>
+    <h1>THE BRICK CENTER</h1>
+    <p>YOUR COLLECTION. YOUR BRICK UNIVERSE.</p>
+   </div>
+  </div>
+  <div class="header-right">
+   <strong>COLLECT • BUILD • DISPLAY</strong>
+   LEGO COLLECTION HQ
+  </div>
+ </div>
 </header>
 
-<div class="banner">🎄 WELCOME TO THE BRICK CENTER 🎄</div>
-
 <div id="loginScreen">
-  <h2>Welcome Back!</h2>
-  <p>Sign in with Google to access your collection.</p>
-  <button class="yellow" id="googleButton">Sign in with Google</button>
-  <p id="loginMessage"></p>
-
-  <div id="passcodeArea" class="hidden">
-    <hr>
-    <h3>Enter your website passcode</h3>
-    <input id="passcodeInput" type="password" placeholder="Enter passcode">
-    <button class="yellow" id="passcodeButton">Unlock Website</button>
-  </div>
+ <div style="font-size:45px">🧱</div>
+ <h2>Welcome to The Brick Center</h2>
+ <p class="muted">Sign in to access your personal LEGO collection.</p>
+ <button class="btn yellow" id="googleButton">Continue with Google</button>
+ <p id="loginMessage" class="small-text"></p>
+ <div id="passcodeArea" class="hidden">
+  <label>Website passcode</label>
+  <input class="field" id="passcodeInput" type="password" placeholder="Enter passcode">
+  <button class="btn yellow" id="passcodeButton" style="width:100%;margin-top:10px">Unlock collection</button>
+ </div>
 </div>
 
 <div id="app">
-<main>
+ <div class="shell">
+  <div class="layout">
+   <aside class="sidebar">
+    <div class="side-label">MAIN MENU</div>
+    <button class="nav-btn active" data-page="dashboard"><span class="ico">▦</span> Dashboard</button>
+    <button class="nav-btn" data-page="collection"><span class="ico">🧱</span> My Collection</button>
+    <button class="nav-btn" data-page="storage"><span class="ico">📦</span> Storage Manager</button>
+    <button class="nav-btn" data-page="wishlist"><span class="ico">⭐</span> Wishlist</button>
+    <button class="nav-btn" data-page="figures"><span class="ico">🙂</span> Minifigures</button>
+    <button class="nav-btn" data-page="display"><span class="ico">🏆</span> Display Shelf</button>
+    <button class="nav-btn" data-page="statistics"><span class="ico">📊</span> Statistics</button>
+    <div class="side-label">ACCOUNT</div>
+    <button class="nav-btn" id="signOutButton"><span class="ico">↪</span> Sign out</button>
+   </aside>
 
-  <div class="toolbar">
-    <span id="welcome"></span>
-    <button class="grey" id="logoutButton">Sign out</button>
-  </div>
-
-  <p id="status">Connecting to your collection...</p>
-
-  <section id="homeSection">
-    <h2 class="section-title">LEGO Themes</h2>
-    <div class="toolbar">
-      <input id="themeSearch" placeholder="Search LEGO themes...">
-      <button class="yellow" id="allSetsButton">All My Sets</button>
-      <button id="addSetButton">+ Add LEGO Set</button>
-    </div>
-    <div class="grid" id="themeGrid"></div>
-  </section>
-
-  <section id="collectionSection" class="hidden">
-    <div class="toolbar">
-      <button class="grey" id="backButton">← Back to Themes</button>
-      <h2 id="collectionTitle">My Collection</h2>
-    </div>
-
-    <div class="toolbar">
-      <input id="setSearch" placeholder="Search sets, numbers or locations (e.g. Box 2)...">
-      <button id="addSetButton2">+ Add Set</button>
+   <main class="main-content">
+    <div class="topline">
+     <div class="welcome">
+      <h2 id="pageHeading">Collector Dashboard</h2>
+      <p id="pageSubheading">Your LEGO universe at a glance.</p>
+     </div>
+     <div class="pill"><span class="dot"></span><span id="syncStatus">Connecting...</span></div>
     </div>
 
-    <p id="setCount"></p>
-    <div class="grid" id="setGrid"></div>
-  </section>
+    <div id="status"></div>
 
-</main>
-</div>
-
-<footer>The Brick Center © 2026</footer>
-
-<div id="setModal" class="modal hidden">
-  <div class="modal-content">
-    <h2 id="modalTitle">Add LEGO Set</h2>
-
-    <form id="setForm">
-      <label>Set Name</label>
-      <input id="setName" required placeholder="e.g. Millennium Falcon">
-
-      <label>LEGO Theme</label>
-      <select id="setTheme" required></select>
-
-      <label>Set Number</label>
-      <input id="setNumber" placeholder="e.g. 75375">
-
-      <label>Year</label>
-      <input id="setYear" type="number" placeholder="e.g. 2025">
-
-      <label>Location</label>
-      <input id="setLocation" placeholder="e.g. Box 1, Shelf 2, Cupboard">
-
-      <label>Picture URL (optional)</label>
-      <input id="setImage" placeholder="Paste an image URL">
-
-      <div class="toolbar">
-        <button class="yellow" type="submit">Save Set</button>
-        <button class="grey" type="button" id="cancelButton">Cancel</button>
+    <!-- DASHBOARD -->
+    <section id="page-dashboard" class="page">
+     <div class="panel" style="background:linear-gradient(110deg,#60121d,#a91a2a 60%,#29213a);border-color:#a93b46">
+      <div style="display:flex;justify-content:space-between;gap:15px;align-items:center;flex-wrap:wrap">
+       <div>
+        <div class="tag yellow">YOUR LEGO HQ</div>
+        <h2 style="font-size:clamp(22px,4vw,32px);margin:12px 0 5px">Welcome, Collector.</h2>
+        <p style="color:#f3cbd0;margin:0;font-size:13px">Every brick has a place. Every set has a story.</p>
+       </div>
+       <div style="font-size:65px">🧱</div>
       </div>
-    </form>
+      <div class="toolbar">
+       <button class="btn yellow" id="dashAddSet">＋ Add a set</button>
+       <button class="btn ghost" data-goto="wishlist">View wishlist →</button>
+      </div>
+     </div>
+
+     <div class="cards">
+      <div class="stat red"><div class="symbol">🧱</div><div class="number" id="statSets">0</div><div class="caption">Total LEGO sets</div></div>
+      <div class="stat yellow"><div class="symbol">🧩</div><div class="number" id="statPieces">0</div><div class="caption">Total pieces</div></div>
+      <div class="stat green"><div class="symbol">🎨</div><div class="number" id="statThemes">0</div><div class="caption">Different themes</div></div>
+      <div class="stat blue"><div class="symbol">⭐</div><div class="number" id="statWishlist">0</div><div class="caption">Wishlist sets</div></div>
+     </div>
+
+     <div class="panel">
+      <div class="panel-head">
+       <div><h3>📈 Collection overview</h3><p>Your sets across different LEGO themes.</p></div>
+       <button class="btn ghost small" data-goto="statistics">Full statistics</button>
+      </div>
+      <div id="dashboardChart"></div>
+     </div>
+
+     <div class="section-title"><h2>Recently added</h2><button class="btn ghost small" data-goto="collection">View all</button></div>
+     <div class="grid" id="recentSets"></div>
+    </section>
+
+    <!-- COLLECTION -->
+    <section id="page-collection" class="page hidden">
+     <div class="toolbar">
+      <input class="field" id="collectionSearch" placeholder="Search name, set number, theme or location...">
+      <button class="btn yellow" id="collectionAdd">＋ Add set</button>
+     </div>
+     <div class="toolbar">
+      <select class="field" id="themeFilter" style="max-width:220px"><option value="">All themes</option></select>
+      <select class="field" id="statusFilter" style="max-width:190px">
+       <option value="">All set statuses</option>
+       <option value="Built">Built</option>
+       <option value="Unbuilt">Unbuilt</option>
+       <option value="Displayed">Displayed</option>
+      </select>
+     </div>
+     <p class="small-text" id="collectionCount"></p>
+     <div class="grid" id="collectionGrid"></div>
+    </section>
+
+    <!-- STORAGE -->
+    <section id="page-storage" class="page hidden">
+     <div class="panel">
+      <div class="panel-head"><div><h3>📦 Your storage locations</h3><p>Every location you've entered for your LEGO sets.</p></div></div>
+      <div class="toolbar">
+       <input class="field" id="storageSearch" placeholder="Find a box or location...">
+      </div>
+      <div class="storage-list" id="storageGrid"></div>
+     </div>
+     <div class="panel">
+      <div class="panel-head"><div><h3 id="storageDetailTitle">All stored sets</h3><p>Choose a box above to see what's inside.</p></div><button class="btn ghost small" id="clearStorageFilter">Show all</button></div>
+      <div class="grid" id="storageSets"></div>
+     </div>
+    </section>
+
+    <!-- WISHLIST -->
+    <section id="page-wishlist" class="page hidden">
+     <div class="panel">
+      <div class="panel-head"><div><h3>⭐ LEGO Wishlist</h3><p>Keep track of the sets you'd love to own.</p></div><button class="btn yellow" id="addWish">＋ Add to wishlist</button></div>
+      <div class="grid" id="wishlistGrid"></div>
+     </div>
+    </section>
+
+    <!-- MINIFIGURES -->
+    <section id="page-figures" class="page hidden">
+     <div class="panel">
+      <div class="panel-head"><div><h3>🙂 Minifigure collection</h3><p>Track your favourite LEGO characters.</p></div><button class="btn yellow" id="addFigure">＋ Add minifigure</button></div>
+      <div class="toolbar"><input class="field" id="figureSearch" placeholder="Search minifigures, themes or locations..."></div>
+      <div class="grid" id="figureGrid"></div>
+     </div>
+    </section>
+
+    <!-- DISPLAY -->
+    <section id="page-display" class="page hidden">
+     <div class="panel">
+      <div class="panel-head"><div><h3>🏆 Display shelf</h3><p>Sets marked as displayed in your collection.</p></div></div>
+      <div class="grid" id="displayGrid"></div>
+     </div>
+    </section>
+
+    <!-- STATISTICS -->
+    <section id="page-statistics" class="page hidden">
+     <div class="cards">
+      <div class="stat red"><div class="symbol">🧱</div><div class="number" id="statsTotal">0</div><div class="caption">Sets collected</div></div>
+      <div class="stat yellow"><div class="symbol">🧩</div><div class="number" id="statsPieces">0</div><div class="caption">Pieces in collection</div></div>
+      <div class="stat green"><div class="symbol">💰</div><div class="number" id="statsValue">$0</div><div class="caption">Estimated collection value</div></div>
+      <div class="stat blue"><div class="symbol">🙂</div><div class="number" id="statsFigures">0</div><div class="caption">Minifigures tracked</div></div>
+     </div>
+     <div class="panel">
+      <div class="panel-head"><div><h3>📊 Sets by theme</h3><p>See which themes make up your collection.</p></div></div>
+      <div id="statisticsChart"></div>
+     </div>
+     <div class="panel">
+      <h3>Collection breakdown</h3>
+      <div id="breakdown"></div>
+     </div>
+    </section>
+
+   </main>
   </div>
+ </div>
 </div>
+
+<!-- SET MODAL -->
+<div class="modal hidden" id="setModal">
+ <div class="modal-box">
+  <h2 id="setModalTitle">Add LEGO set</h2>
+  <p class="sub">Add the details of your LEGO set.</p>
+  <form id="setForm">
+   <label>Set name *</label><input class="field" id="setName" required placeholder="e.g. Millennium Falcon">
+   <label>Theme *</label><select class="field" id="setTheme" required></select>
+   <label>Set number</label><input class="field" id="setNumber" placeholder="e.g. 75375">
+   <label>Release year</label><input class="field" id="setYear" type="number" min="1900" max="2100" placeholder="e.g. 2025">
+   <label>Number of pieces</label><input class="field" id="setPieces" type="number" min="0" placeholder="e.g. 921">
+   <label>Estimated value ($)</label><input class="field" id="setValue" type="number" min="0" step="0.01" placeholder="Optional">
+   <label>Location</label><input class="field" id="setLocation" placeholder="e.g. Box 1, Shelf 2, Cupboard">
+   <label>Set status</label>
+   <select class="field" id="setStatus"><option>Unbuilt</option><option>Built</option><option>Displayed</option></select>
+   <label>Picture URL (optional)</label><input class="field" id="setImage" placeholder="https://...">
+   <div class="modal-actions"><button class="btn yellow" type="submit">Save set</button><button class="btn ghost" type="button" data-close="setModal">Cancel</button></div>
+  </form>
+ </div>
+</div>
+
+<!-- WISHLIST MODAL -->
+<div class="modal hidden" id="wishModal">
+ <div class="modal-box">
+  <h2>Add to wishlist ⭐</h2><p class="sub">Save a set you'd like to get.</p>
+  <form id="wishForm">
+   <label>Set name *</label><input class="field" id="wishName" required>
+   <label>Theme</label><select class="field" id="wishTheme"></select>
+   <label>Set number</label><input class="field" id="wishNumber">
+   <label>Expected price ($)</label><input class="field" id="wishPrice" type="number" min="0" step="0.01">
+   <label>Notes</label><textarea class="field" id="wishNotes" placeholder="Why is this on your wishlist?"></textarea>
+   <div class="modal-actions"><button class="btn yellow" type="submit">Save wishlist item</button><button class="btn ghost" type="button" data-close="wishModal">Cancel</button></div>
+  </form>
+ </div>
+</div>
+
+<!-- FIGURE MODAL -->
+<div class="modal hidden" id="figureModal">
+ <div class="modal-box">
+  <h2>Add minifigure 🙂</h2><p class="sub">Keep track of the minifigures you own.</p>
+  <form id="figureForm">
+   <label>Minifigure name *</label><input class="field" id="figureName" required placeholder="e.g. Darth Vader">
+   <label>Theme</label><select class="field" id="figureTheme"></select>
+   <label>Location</label><input class="field" id="figureLocation" placeholder="e.g. Display Shelf">
+   <label>Picture URL (optional)</label><input class="field" id="figureImage" placeholder="https://...">
+   <label>Notes</label><textarea class="field" id="figureNotes"></textarea>
+   <div class="modal-actions"><button class="btn yellow" type="submit">Save minifigure</button><button class="btn ghost" type="button" data-close="figureModal">Cancel</button></div>
+  </form>
+ </div>
+</div>
+
+<footer>THE BRICK CENTER • BUILT FOR LEGO COLLECTORS</footer>
 
 <script type="module">
+import {initializeApp} from "https://www.gstatic.com/firebasejs/11.6.0/firebase-app.js";
+import {getAuth,GoogleAuthProvider,signInWithPopup,signOut,onAuthStateChanged} from "https://www.gstatic.com/firebasejs/11.6.0/firebase-auth.js";
+import {getFirestore,collection,addDoc,updateDoc,deleteDoc,doc,onSnapshot,serverTimestamp} from "https://www.gstatic.com/firebasejs/11.6.0/firebase-firestore.js";
 
-import { initializeApp }
-  from "https://www.gstatic.com/firebasejs/11.6.0/firebase-app.js";
-
-import {
-  getAuth,
-  GoogleAuthProvider,
-  signInWithPopup,
-  signOut,
-  onAuthStateChanged
-} from "https://www.gstatic.com/firebasejs/11.6.0/firebase-auth.js";
-
-import {
-  getFirestore,
-  collection,
-  addDoc,
-  updateDoc,
-  deleteDoc,
-  doc,
-  onSnapshot,
-  serverTimestamp
-} from "https://www.gstatic.com/firebasejs/11.6.0/firebase-firestore.js";
-
-
-/* FIREBASE CONNECTION */
-
-const firebaseConfig = {
-  apiKey: "AIzaSyD4gt2VdQdFSm6Sso7IPgJh8aACSCz5I84",
-  authDomain: "the-brick-center.firebaseapp.com",
-  projectId: "the-brick-center",
-  storageBucket: "the-brick-center.firebasestorage.app",
-  messagingSenderId: "42538950014",
-  appId: "1:42538950014:web:7560c07a93bd89f7ebe72f"
+const firebaseConfig={
+ apiKey:"AIzaSyD4gt2VdQdFSm6Sso7IPgJh8aACSCz5I84",
+ authDomain:"the-brick-center.firebaseapp.com",
+ projectId:"the-brick-center",
+ storageBucket:"the-brick-center.firebasestorage.app",
+ messagingSenderId:"42538950014",
+ appId:"1:42538950014:web:7560c07a93bd89f7ebe72f"
 };
+const firebaseApp=initializeApp(firebaseConfig);
+const auth=getAuth(firebaseApp);
+const db=getFirestore(firebaseApp);
+const provider=new GoogleAuthProvider();
 
-const appFirebase = initializeApp(firebaseConfig);
-const auth = getAuth(appFirebase);
-const db = getFirestore(appFirebase);
-const provider = new GoogleAuthProvider();
-
-
-/* LEGO THEMES */
-
-const themes = [
-  "Architecture",
-  "LEGO Art",
-  "Batman",
-  "Botanicals",
-  "City",
-  "Creator 3in1",
-  "Disney",
-  "DUPLO",
-  "Friends",
-  "Fortnite",
-  "Harry Potter",
-  "Jurassic World",
-  "Marvel",
-  "Minecraft",
-  "Minifigures",
-  "NINJAGO",
-  "Speed Champions",
-  "Star Wars",
-  "Technic",
-  "Christmas"
+const themes=[
+ "Architecture","LEGO Art","Batman","Botanicals","City","Creator 3in1",
+ "Disney","DUPLO","Friends","Fortnite","Harry Potter","Jurassic World",
+ "Marvel","Minecraft","Minifigures","NINJAGO","Speed Champions",
+ "Star Wars","Technic","Christmas"
 ];
-
-/* Example representative set images for theme cards */
-const themeImages = {
-  "Architecture":"21061",
-  "LEGO Art":"31209",
-  "Batman":"76271",
-  "Botanicals":"10369",
-  "City":"60440",
-  "Creator 3in1":"31154",
-  "Disney":"43249",
-  "DUPLO":"10914",
-  "Friends":"42639",
-  "Fortnite":"77073",
-  "Harry Potter":"76419",
-  "Jurassic World":"76964",
-  "Marvel":"76269",
-  "Minecraft":"21265",
-  "Minifigures":"71047",
-  "NINJAGO":"71822",
-  "Speed Champions":"76919",
-  "Star Wars":"75394",
-  "Technic":"42177",
-  "Christmas":"40499"
+const themeImages={
+ "Architecture":"21061","LEGO Art":"31209","Batman":"76271",
+ "Botanicals":"10369","City":"60440","Creator 3in1":"31154",
+ "Disney":"43249","DUPLO":"10914","Friends":"42639","Fortnite":"77073",
+ "Harry Potter":"76419","Jurassic World":"76964","Marvel":"76269",
+ "Minecraft":"21265","Minifigures":"71047","NINJAGO":"71822",
+ "Speed Champions":"76919","Star Wars":"75394","Technic":"42177",
+ "Christmas":"40499"
 };
+const $=id=>document.getElementById(id);
+let user=null,sets=[],wishes=[],figures=[];
+let stops=[],editingSet=null,storageFilter=null;
 
-
-/* WEBSITE STATE */
-
-let currentUser = null;
-let allSets = [];
-let selectedTheme = null;
-let editingId = null;
-let stopListening = null;
-
-const $ = id => document.getElementById(id);
-
-function setStatus(message, error=false) {
-  $("status").textContent = message;
-  $("status").style.color = error ? "#ff8585" : "#a8e6a8";
+function status(message,error=false){
+ $("status").textContent=message;
+ $("status").style.color=error?"#ff7b85":"#43d69a";
+ $("syncStatus").textContent=error?"Sync issue":"Live sync";
 }
-
-function escapeHTML(value) {
-  return String(value ?? "").replace(/[&<>"']/g, char => ({
-    "&":"&amp;",
-    "<":"&lt;",
-    ">":"&gt;",
-    '"':"&quot;",
-    "'":"&#39;"
-  })[char]);
+function safe(value){
+ return String(value??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
 }
-
-function imageForTheme(theme) {
-  const number = themeImages[theme];
-  return number
-    ? `https://images.brickset.com/sets/images/${number}-1.jpg`
-    : "";
+function clean(value){return String(value??"").toLowerCase().trim().replace(/\s+/g," ")}
+function money(value){return "$"+Number(value||0).toLocaleString("en-AU",{maximumFractionDigits:2})}
+function imgSet(set){
+ if(set.image && /^https?:\/\//i.test(set.image))return set.image;
+ if(set.number)return "https://images.brickset.com/sets/images/"+encodeURIComponent(set.number)+"-1.jpg";
+ return "";
 }
-
-function setImageURL(set) {
-  if (set.image && /^https?:\/\//i.test(set.image)) {
-    return set.image;
-  }
-
-  if (set.number) {
-    return `https://images.brickset.com/sets/images/${encodeURIComponent(set.number)}-1.jpg`;
-  }
-
-  return "";
+function imgTheme(theme){
+ return themeImages[theme]?"https://images.brickset.com/sets/images/"+themeImages[theme]+"-1.jpg":"";
 }
+function ref(name){return collection(db,"users",user.uid,name)}
+function setRef(id){return doc(db,"users",user.uid,"sets",id)}
+function wishRef(id){return doc(db,"users",user.uid,"wishlist",id)}
+function figureRef(id){return doc(db,"users",user.uid,"minifigures",id)}
+function openModal(id){$(id).classList.remove("hidden")}
+function closeModal(id){$(id).classList.add("hidden")}
 
-
-/* AUTHENTICATION */
-
-$("googleButton").addEventListener("click", async () => {
-  $("loginMessage").textContent = "Signing in...";
-
-  try {
-    await signInWithPopup(auth, provider);
-  } catch (error) {
-    console.error(error);
-    $("loginMessage").textContent =
-      "Sign-in problem: " + error.message;
-  }
-});
-
-onAuthStateChanged(auth, user => {
-  currentUser = user;
-
-  if (user) {
-    $("loginMessage").textContent = "";
-    $("passcodeArea").classList.remove("hidden");
-    $("welcome").textContent = "Signed in as " + user.email;
-
-    if (sessionStorage.getItem("brickCenterUnlocked") === "yes") {
-      unlockWebsite();
-    }
-  } else {
-    if (stopListening) stopListening();
-    stopListening = null;
-
-    $("app").style.display = "none";
-    $("loginScreen").style.display = "block";
-    $("passcodeArea").classList.add("hidden");
-    sessionStorage.removeItem("brickCenterUnlocked");
-  }
-});
-
-$("passcodeButton").addEventListener("click", checkPasscode);
-
-$("passcodeInput").addEventListener("keydown", event => {
-  if (event.key === "Enter") checkPasscode();
-});
-
-function checkPasscode() {
-  if ($("passcodeInput").value === "2903") {
-    sessionStorage.setItem("brickCenterUnlocked", "yes");
-    unlockWebsite();
-  } else {
-    $("loginMessage").textContent = "Incorrect passcode. Try again.";
-  }
+function fillThemeSelects(){
+ ["setTheme","wishTheme","figureTheme"].forEach(id=>{
+  $(id).innerHTML=themes.map(t=>`<option value="${safe(t)}">${safe(t)}</option>`).join("");
+ });
+ $("themeFilter").innerHTML='<option value="">All themes</option>'+themes.map(t=>`<option>${safe(t)}</option>`).join("");
 }
+fillThemeSelects();
 
-function unlockWebsite() {
-  $("loginScreen").style.display = "none";
-  $("app").style.display = "block";
-  renderThemes();
-  listenToSets();
-}
-
-$("logoutButton").addEventListener("click", async () => {
+/* Sign in */
+$("googleButton").onclick=async()=>{
+ $("loginMessage").textContent="Opening Google sign-in...";
+ try{await signInWithPopup(auth,provider)}
+ catch(e){console.error(e);$("loginMessage").textContent="Sign-in problem: "+e.message}
+};
+$("passcodeButton").onclick=()=>{
+ if($("passcodeInput").value==="2903"){
+  sessionStorage.setItem("brickCenterUnlocked","yes");
+  unlock();
+ }else $("loginMessage").textContent="Incorrect passcode.";
+};
+$("passcodeInput").addEventListener("keydown",e=>{if(e.key==="Enter")$("passcodeButton").click()});
+$("signOutButton").onclick=async()=>{
+ sessionStorage.removeItem("brickCenterUnlocked");
+ stops.forEach(s=>s&&s());
+ stops=[];
+ await signOut(auth);
+};
+onAuthStateChanged(auth,u=>{
+ user=u;
+ if(!u){
+  stops.forEach(s=>s&&s());stops=[];
+  $("app").style.display="none";$("loginScreen").style.display="block";
+  $("passcodeArea").classList.add("hidden");
   sessionStorage.removeItem("brickCenterUnlocked");
-  if (stopListening) stopListening();
-  stopListening = null;
-  await signOut(auth);
+  return;
+ }
+ $("passcodeArea").classList.remove("hidden");
+ $("loginMessage").textContent="Signed in as "+u.email;
+ if(sessionStorage.getItem("brickCenterUnlocked")==="yes")unlock();
 });
-
-
-/* FIRESTORE COLLECTION */
-
-function setsReference() {
-  return collection(db, "users", currentUser.uid, "sets");
+function unlock(){
+ $("loginScreen").style.display="none";
+ $("app").style.display="block";
+ startListeners();
 }
 
-function listenToSets() {
-  if (!currentUser) return;
-
-  if (stopListening) stopListening();
-
-  setStatus("Loading your LEGO collection...");
-
-  stopListening = onSnapshot(
-    setsReference(),
-    snapshot => {
-      allSets = snapshot.docs.map(item => ({
-        id: item.id,
-        ...item.data()
-      }));
-
-      setStatus("✓ Collection synced with Firebase");
-
-      renderThemes();
-
-      if (!$("collectionSection").classList.contains("hidden")) {
-        renderSets();
-      }
-    },
-    error => {
-      console.error(error);
-      setStatus("Database error: " + error.message, true);
-    }
-  );
-}
-
-
-/* THEME CARDS */
-
-function renderThemes() {
-  const search = $("themeSearch").value.toLowerCase();
-
-  const filtered = themes.filter(theme =>
-    theme.toLowerCase().includes(search)
-  );
-
-  $("themeGrid").innerHTML = filtered.map(theme => {
-    const count = allSets.filter(set => set.theme === theme).length;
-    const image = imageForTheme(theme);
-
-    return `
-      <div class="theme-card" data-theme="${escapeHTML(theme)}">
-        <img
-          src="${image}"
-          alt="${escapeHTML(theme)}"
-          onerror="this.style.display='none'"
-        >
-        <h3>${escapeHTML(theme)}</h3>
-        <p style="text-align:center;color:#aaa;padding-bottom:8px">
-          ${count} sets
-        </p>
-      </div>
-    `;
-  }).join("");
-
-  document.querySelectorAll(".theme-card").forEach(card => {
-    card.addEventListener("click", () => {
-      openTheme(card.dataset.theme);
-    });
+/* Live Firestore listeners */
+function startListeners(){
+ stops.forEach(s=>s&&s());stops=[];
+ status("Connecting to Firebase...");
+ const specs=[
+  ["sets",data=>{sets=data;refresh()}],
+  ["wishlist",data=>{wishes=data;refresh()}],
+  ["minifigures",data=>{figures=data;refresh()}]
+ ];
+ specs.forEach(([name,callback])=>{
+  const stop=onSnapshot(ref(name),snap=>{
+   callback(snap.docs.map(d=>({id:d.id,...d.data()})));
+   status("Your collection is synced");
+  },err=>{
+   console.error(err);status("Database error: "+err.message,true);
   });
-
-  const themeSelect = $("setTheme");
-  const currentValue = themeSelect.value;
-
-  themeSelect.innerHTML = themes.map(theme =>
-    `<option value="${escapeHTML(theme)}">${escapeHTML(theme)}</option>`
-  ).join("");
-
-  if (themes.includes(currentValue)) {
-    themeSelect.value = currentValue;
-  }
+  stops.push(stop);
+ });
+}
+function refresh(){
+ renderDashboard();renderCollection();renderStorage();
+ renderWishlist();renderFigures();renderDisplay();renderStatistics();
 }
 
+/* Navigation */
+const pageInfo={
+ dashboard:["Collector Dashboard","Your LEGO universe at a glance."],
+ collection:["My Collection","Every set in your LEGO collection."],
+ storage:["Storage Manager","Find exactly where your sets are stored."],
+ wishlist:["LEGO Wishlist","Your next dream builds."],
+ figures:["Minifigure Collection","Your LEGO characters, all in one place."],
+ display:["Display Shelf","The sets you have on display."],
+ statistics:["Collection Statistics","Numbers, themes and collection value."]
+};
+function go(page){
+ document.querySelectorAll(".page").forEach(p=>p.classList.add("hidden"));
+ $("page-"+page).classList.remove("hidden");
+ document.querySelectorAll(".nav-btn[data-page]").forEach(b=>b.classList.toggle("active",b.dataset.page===page));
+ $("pageHeading").textContent=pageInfo[page][0];
+ $("pageSubheading").textContent=pageInfo[page][1];
+}
+document.querySelectorAll(".nav-btn[data-page]").forEach(b=>b.onclick=()=>go(b.dataset.page));
+document.querySelectorAll("[data-goto]").forEach(b=>b.onclick=()=>go(b.dataset.goto));
 
-/* COLLECTION VIEWS */
-
-function openTheme(theme) {
-  selectedTheme = theme;
-  $("collectionTitle").textContent = theme;
-  $("setSearch").value = "";
-  $("homeSection").classList.add("hidden");
-  $("collectionSection").classList.remove("hidden");
-  renderSets();
+/* Set cards */
+function setCard(s){
+ const image=imgSet(s);
+ const instructions=s.number?
+  `<a class="instruction-link" target="_blank" rel="noopener" href="https://www.lego.com/en-au/service/buildinginstructions/${encodeURIComponent(s.number)}">📖 Building instructions ↗</a>`:"";
+ return `<article class="set-card">
+ ${image?`<img src="${safe(image)}" alt="${safe(s.name)}" onerror="this.style.display='none'">`:""}
+ <div class="set-info">
+  <h3>${safe(s.name)}</h3>
+  <p>${safe(s.theme||"No theme")}${s.number?" • #"+safe(s.number):""}</p>
+  <p>🧩 ${Number(s.pieces||0).toLocaleString()} pieces • ${safe(s.year||"Year unknown")}</p>
+  <p class="loc">📦 ${safe(s.location||"No location")}</p>
+  <p><span class="tag">${safe(s.status||"Unbuilt")}</span></p>
+  ${s.value?`<p>Estimated value: ${money(s.value)}</p>`:""}
+  ${instructions}
+  <div class="set-actions">
+   <button class="btn small yellow" data-edit="${safe(s.id)}">Edit</button>
+   <button class="btn small ghost" data-delete="${safe(s.id)}">Delete</button>
+  </div>
+ </div></article>`;
+}
+function wireSetButtons(root){
+ root.querySelectorAll("[data-edit]").forEach(b=>b.onclick=()=>editSet(b.dataset.edit));
+ root.querySelectorAll("[data-delete]").forEach(b=>b.onclick=()=>deleteSet(b.dataset.delete));
+}
+function renderSetGrid(target,list,emptyTitle="No sets yet"){
+ $(target).innerHTML=list.length?list.map(setCard).join(""):`<div class="empty"><strong>${emptyTitle}</strong>Add a LEGO set to see it here.</div>`;
+ wireSetButtons($(target));
 }
 
-function openAllSets() {
-  selectedTheme = null;
-  $("collectionTitle").textContent = "All My Sets";
-  $("setSearch").value = "";
-  $("homeSection").classList.add("hidden");
-  $("collectionSection").classList.remove("hidden");
-  renderSets();
+/* Dashboard */
+function renderDashboard(){
+ $("statSets").textContent=sets.length;
+ $("statPieces").textContent=sets.reduce((n,s)=>n+Number(s.pieces||0),0).toLocaleString();
+ $("statThemes").textContent=new Set(sets.map(s=>s.theme).filter(Boolean)).size;
+ $("statWishlist").textContent=wishes.length;
+ const recent=[...sets].sort((a,b)=>timestamp(b)-timestamp(a)).slice(0,4);
+ renderSetGrid("recentSets",recent,"Your collection is waiting");
+ const counts=themeCounts().slice(0,7);
+ $("dashboardChart").innerHTML=counts.length?counts.map(([name,count])=>chartRow(name,count,sets.length)).join(""):'<div class="empty">Add sets to see your theme chart.</div>';
+}
+function timestamp(s){return s?.createdAt?.seconds||s?.updatedAt?.seconds||0}
+function themeCounts(){
+ const map={};sets.forEach(s=>{const t=s.theme||"Other";map[t]=(map[t]||0)+1});
+ return Object.entries(map).sort((a,b)=>b[1]-a[1]);
+}
+function chartRow(name,count,total){
+ const width=total?Math.max(3,count/total*100):0;
+ return `<div class="chart-row"><span>${safe(name)}</span><div class="bar-bg"><div class="bar" style="width:${width}%"></div></div><strong>${count}</strong></div>`;
 }
 
-function goHome() {
-  $("collectionSection").classList.add("hidden");
-  $("homeSection").classList.remove("hidden");
-  $("setSearch").value = "";
-  renderThemes();
+/* Collection */
+function renderCollection(){
+ const q=clean($("collectionSearch").value);
+ const theme=$("themeFilter").value,statusValue=$("statusFilter").value;
+ let list=sets.filter(s=>{
+  const text=[s.name,s.number,s.theme,s.location,s.year,s.status].some(v=>clean(v).includes(q));
+  return text&&(!theme||s.theme===theme)&&(!statusValue||s.status===statusValue);
+ });
+ list.sort((a,b)=>String(a.name||"").localeCompare(String(b.name||"")));
+ $("collectionCount").textContent=list.length+" sets found";
+ renderSetGrid("collectionGrid",list,"No matching LEGO sets");
+}
+$("collectionSearch").oninput=renderCollection;
+$("themeFilter").onchange=renderCollection;
+$("statusFilter").onchange=renderCollection;
+
+/* Add/edit sets */
+function newSet(){
+ editingSet=null;$("setForm").reset();
+ $("setModalTitle").textContent="Add LEGO set";
+ openModal("setModal");
+}
+function editSet(id){
+ const s=sets.find(x=>x.id===id);if(!s)return;
+ editingSet=id;
+ $("setModalTitle").textContent="Edit LEGO set";
+ $("setName").value=s.name||"";$("setTheme").value=s.theme||themes[0];
+ $("setNumber").value=s.number||"";$("setYear").value=s.year||"";
+ $("setPieces").value=s.pieces??"";$("setValue").value=s.value??"";
+ $("setLocation").value=s.location||"";$("setStatus").value=s.status||"Unbuilt";
+ $("setImage").value=s.image||"";
+ openModal("setModal");
+}
+$("setForm").onsubmit=async e=>{
+ e.preventDefault();
+ const data={
+  name:$("setName").value.trim(),theme:$("setTheme").value,
+  number:$("setNumber").value.trim(),year:$("setYear").value.trim(),
+  pieces:Number($("setPieces").value||0),value:Number($("setValue").value||0),
+  location:$("setLocation").value.trim(),status:$("setStatus").value,
+  image:$("setImage").value.trim(),updatedAt:serverTimestamp()
+ };
+ try{
+  if(editingSet)await updateDoc(setRef(editingSet),data);
+  else await addDoc(ref("sets"),{...data,createdAt:serverTimestamp()});
+  closeModal("setModal");status("Set saved successfully!");
+ }catch(e){console.error(e);alert("Could not save set: "+e.message)}
+};
+async function deleteSet(id){
+ const s=sets.find(x=>x.id===id);if(!s||!confirm("Delete "+s.name+"?"))return;
+ try{await deleteDoc(setRef(id));status("Set deleted")}
+ catch(e){alert("Could not delete set: "+e.message)}
+}
+$("collectionAdd").onclick=newSet;
+$("dashAddSet").onclick=newSet;
+
+/* Storage manager */
+function renderStorage(){
+ const groups={};
+ sets.forEach(s=>{
+  const location=(s.location||"No location").trim();
+  if(!groups[location])groups[location]=[];
+  groups[location].push(s);
+ });
+ const q=clean($("storageSearch").value);
+ const names=Object.keys(groups).filter(n=>clean(n).includes(q)).sort((a,b)=>a.localeCompare(b,undefined,{numeric:true}));
+ $("storageGrid").innerHTML=names.length?names.map(name=>`
+  <button class="storage-card" data-location="${safe(name)}">
+   <div class="box-icon">📦</div><strong>${safe(name)}</strong>
+   <span>${groups[name].length} LEGO sets</span>
+  </button>`).join(""):'<div class="empty"><strong>No storage locations yet</strong>Add a location such as Box 1 when saving a set.</div>';
+ $("storageGrid").querySelectorAll("[data-location]").forEach(b=>b.onclick=()=>{
+  storageFilter=b.dataset.location;
+  $("storageDetailTitle").textContent="📦 "+storageFilter;
+  renderStorageSets();
+ });
+ if(storageFilter&&!groups[storageFilter])storageFilter=null;
+ renderStorageSets();
+}
+function renderStorageSets(){
+ const list=storageFilter?sets.filter(s=>(s.location||"No location").trim()===storageFilter):sets;
+ renderSetGrid("storageSets",list,"No sets in this location");
+ if(!storageFilter)$("storageDetailTitle").textContent="All stored sets";
+}
+$("storageSearch").oninput=renderStorage;
+$("clearStorageFilter").onclick=()=>{storageFilter=null;renderStorageSets();$("storageDetailTitle").textContent="All stored sets"};
+
+/* Wishlist */
+function renderWishlist(){
+ $("wishlistGrid").innerHTML=wishes.length?wishes.map(w=>`
+ <article class="set-card">
+  <div class="set-info">
+   <div style="font-size:30px">⭐</div><h3>${safe(w.name)}</h3>
+   <p>${safe(w.theme||"No theme")}${w.number?" • #"+safe(w.number):""}</p>
+   ${w.price?`<p>Expected price: ${money(w.price)}</p>`:""}
+   ${w.notes?`<p>${safe(w.notes)}</p>`:""}
+   <div class="set-actions">
+    <button class="btn small green" data-purchase="${safe(w.id)}">Add to collection</button>
+    <button class="btn small danger" data-wish-delete="${safe(w.id)}">Remove</button>
+   </div>
+  </div>
+ </article>`).join(""):'<div class="empty"><strong>Your wishlist is empty</strong>Add the LEGO sets you hope to own next.</div>';
+ $("wishlistGrid").querySelectorAll("[data-wish-delete]").forEach(b=>b.onclick=()=>deleteWish(b.dataset.wishDelete));
+ $("wishlistGrid").querySelectorAll("[data-purchase]").forEach(b=>b.onclick=()=>purchaseWish(b.dataset.purchase));
+}
+$("addWish").onclick=()=>{$("wishForm").reset();openModal("wishModal")};
+$("wishForm").onsubmit=async e=>{
+ e.preventDefault();
+ const data={name:$("wishName").value.trim(),theme:$("wishTheme").value,number:$("wishNumber").value.trim(),price:Number($("wishPrice").value||0),notes:$("wishNotes").value.trim(),createdAt:serverTimestamp()};
+ try{await addDoc(ref("wishlist"),data);closeModal("wishModal");status("Wishlist item saved")}
+ catch(e){alert("Could not save wishlist item: "+e.message)}
+};
+async function deleteWish(id){
+ if(!confirm("Remove this wishlist item?"))return;
+ try{await deleteDoc(wishRef(id))}catch(e){alert(e.message)}
+}
+async function purchaseWish(id){
+ const w=wishes.find(x=>x.id===id);if(!w)return;
+ try{
+  await addDoc(ref("sets"),{name:w.name,theme:w.theme||themes[0],number:w.number||"",year:"",pieces:0,value:w.price||0,location:"",status:"Unbuilt",image:"",createdAt:serverTimestamp(),updatedAt:serverTimestamp()});
+  await deleteDoc(wishRef(id));
+  status("Added to your collection!");
+ }catch(e){alert("Could not move wishlist item: "+e.message)}
 }
 
-
-/* SEARCH */
-
-function normalize(value) {
-  return String(value ?? "")
-    .toLowerCase()
-    .trim()
-    .replace(/\s+/g, " ");
+/* Minifigures */
+function renderFigures(){
+ const q=clean($("figureSearch").value);
+ const list=figures.filter(f=>[f.name,f.theme,f.location,f.notes].some(v=>clean(v).includes(q)));
+ $("figureGrid").innerHTML=list.length?list.map(f=>`
+ <article class="set-card">
+  ${f.image?`<img src="${safe(f.image)}" alt="${safe(f.name)}" onerror="this.style.display='none'">`:`<div style="height:110px;display:grid;place-items:center;background:#222a37;font-size:45px">🙂</div>`}
+  <div class="set-info"><h3>${safe(f.name)}</h3><p>${safe(f.theme||"No theme")}</p>
+   <p class="loc">📦 ${safe(f.location||"No location")}</p>
+   ${f.notes?`<p>${safe(f.notes)}</p>`:""}
+   <button class="btn danger small" data-figure-delete="${safe(f.id)}">Delete</button>
+  </div>
+ </article>`).join(""):'<div class="empty"><strong>No minifigures found</strong>Add a minifigure to start your character collection.</div>';
+ $("figureGrid").querySelectorAll("[data-figure-delete]").forEach(b=>b.onclick=()=>deleteFigure(b.dataset.figureDelete));
+}
+$("addFigure").onclick=()=>{$("figureForm").reset();openModal("figureModal")};
+$("figureSearch").oninput=renderFigures;
+$("figureForm").onsubmit=async e=>{
+ e.preventDefault();
+ const data={name:$("figureName").value.trim(),theme:$("figureTheme").value,location:$("figureLocation").value.trim(),image:$("figureImage").value.trim(),notes:$("figureNotes").value.trim(),createdAt:serverTimestamp()};
+ try{await addDoc(ref("minifigures"),data);closeModal("figureModal");status("Minifigure saved")}
+ catch(e){alert("Could not save minifigure: "+e.message)}
+};
+async function deleteFigure(id){
+ if(!confirm("Delete this minifigure?"))return;
+ try{await deleteDoc(figureRef(id))}catch(e){alert(e.message)}
 }
 
-function matchesSearch(set, query) {
-  const q = normalize(query);
-
-  if (!q) return true;
-
-  const location = normalize(set.location);
-
-  /*
-    Exact location matches are checked first.
-    This means searching "Box 1" finds Box 1,
-    without accidentally including Box 10.
-    Searching "Box" finds locations beginning with Box.
-  */
-
-  const exactLocation = location === q;
-  const locationStartsWith = location.startsWith(q + " ");
-
-  const otherFields = [
-    set.name,
-    set.number,
-    set.year,
-    set.theme
-  ].some(value => normalize(value).includes(q));
-
-  return exactLocation || locationStartsWith || otherFields;
+/* Display shelf */
+function renderDisplay(){
+ renderSetGrid("displayGrid",sets.filter(s=>s.status==="Displayed"),"No displayed sets yet");
 }
 
-function renderSets() {
-  let results = [...allSets];
-
-  if (selectedTheme) {
-    results = results.filter(set => set.theme === selectedTheme);
-  }
-
-  const query = $("setSearch").value;
-
-  results = results.filter(set => matchesSearch(set, query));
-
-  results.sort((a,b) =>
-    String(a.name || "").localeCompare(String(b.name || ""))
-  );
-
-  $("setCount").textContent =
-    `${results.length} set${results.length === 1 ? "" : "s"} found`;
-
-  if (results.length === 0) {
-    $("setGrid").innerHTML =
-      `<div class="empty">No LEGO sets found. Try another search or add a set.</div>`;
-    return;
-  }
-
-  $("setGrid").innerHTML = results.map(set => {
-    const image = setImageURL(set);
-
-    return `
-      <div class="set-card">
-        ${image ? `
-          <img
-            src="${escapeHTML(image)}"
-            alt="${escapeHTML(set.name)}"
-            onerror="this.style.display='none'"
-          >
-        ` : ""}
-
-        <div class="set-info">
-          <h3>${escapeHTML(set.name)}</h3>
-          <p>Theme: ${escapeHTML(set.theme)}</p>
-          <p>Set number: ${escapeHTML(set.number || "Not entered")}</p>
-          <p>Year: ${escapeHTML(set.year || "Not entered")}</p>
-          <p class="location">📦 Location: ${escapeHTML(set.location || "Not entered")}</p>
-
-          <div class="toolbar">
-            <button class="yellow edit-button" data-id="${escapeHTML(set.id)}">Edit</button>
-            <button class="danger delete-button" data-id="${escapeHTML(set.id)}">Delete</button>
-          </div>
-        </div>
-      </div>
-    `;
-  }).join("");
-
-  document.querySelectorAll(".edit-button").forEach(button => {
-    button.addEventListener("click", () => editSet(button.dataset.id));
-  });
-
-  document.querySelectorAll(".delete-button").forEach(button => {
-    button.addEventListener("click", () => removeSet(button.dataset.id));
-  });
+/* Statistics */
+function renderStatistics(){
+ const pieces=sets.reduce((n,s)=>n+Number(s.pieces||0),0);
+ const value=sets.reduce((n,s)=>n+Number(s.value||0),0);
+ $("statsTotal").textContent=sets.length;
+ $("statsPieces").textContent=pieces.toLocaleString();
+ $("statsValue").textContent=money(value);
+ $("statsFigures").textContent=figures.length;
+ const counts=themeCounts();
+ $("statisticsChart").innerHTML=counts.length?counts.map(([n,c])=>chartRow(n,c,sets.length)).join(""):'<div class="empty">Your chart will appear when you add sets.</div>';
+ const built=sets.filter(s=>s.status==="Built").length;
+ const unbuilt=sets.filter(s=>s.status==="Unbuilt").length;
+ const displayed=sets.filter(s=>s.status==="Displayed").length;
+ const locations=new Set(sets.map(s=>(s.location||"").trim()).filter(Boolean)).size;
+ $("breakdown").innerHTML=`
+  <div class="chart-row"><span>Built</span><div class="bar-bg"><div class="bar" style="width:${sets.length?built/sets.length*100:0}%"></div></div><strong>${built}</strong></div>
+  <div class="chart-row"><span>Unbuilt</span><div class="bar-bg"><div class="bar" style="width:${sets.length?unbuilt/sets.length*100:0}%"></div></div><strong>${unbuilt}</strong></div>
+  <div class="chart-row"><span>Displayed</span><div class="bar-bg"><div class="bar" style="width:${sets.length?displayed/sets.length*100:0}%"></div></div><strong>${displayed}</strong></div>
+  <p class="small-text">Storage locations used: ${locations}</p>
+  <p class="small-text">Wishlist items: ${wishes.length}</p>`;
 }
 
-
-/* ADD AND EDIT SETS */
-
-function showAddModal() {
-  editingId = null;
-  $("modalTitle").textContent = "Add LEGO Set";
-  $("setForm").reset();
-  $("setModal").classList.remove("hidden");
-}
-
-function editSet(id) {
-  const set = allSets.find(item => item.id === id);
-  if (!set) return;
-
-  editingId = id;
-
-  $("modalTitle").textContent = "Edit LEGO Set";
-  $("setName").value = set.name || "";
-  $("setTheme").value = set.theme || themes[0];
-  $("setNumber").value = set.number || "";
-  $("setYear").value = set.year || "";
-  $("setLocation").value = set.location || "";
-  $("setImage").value = set.image || "";
-
-  $("setModal").classList.remove("hidden");
-}
-
-$("setForm").addEventListener("submit", async event => {
-  event.preventDefault();
-
-  if (!currentUser) return;
-
-  const setData = {
-    name: $("setName").value.trim(),
-    theme: $("setTheme").value,
-    number: $("setNumber").value.trim(),
-    year: $("setYear").value.trim(),
-    location: $("setLocation").value.trim(),
-    image: $("setImage").value.trim(),
-    updatedAt: serverTimestamp()
-  };
-
-  if (!setData.name) return;
-
-  try {
-    if (editingId) {
-      await updateDoc(
-        doc(db, "users", currentUser.uid, "sets", editingId),
-        setData
-      );
-    } else {
-      setData.createdAt = serverTimestamp();
-      await addDoc(setsReference(), setData);
-    }
-
-    $("setModal").classList.add("hidden");
-    $("setForm").reset();
-
-    setStatus("✓ Set saved successfully!");
-  } catch (error) {
-    console.error(error);
-    alert("Could not save set: " + error.message);
-  }
-});
-
-
-/* DELETE SET */
-
-async function removeSet(id) {
-  const set = allSets.find(item => item.id === id);
-  if (!set) return;
-
-  if (!confirm(`Delete ${set.name}?`)) return;
-
-  try {
-    await deleteDoc(
-      doc(db, "users", currentUser.uid, "sets", id)
-    );
-
-    setStatus("✓ Set deleted");
-  } catch (error) {
-    console.error(error);
-    alert("Could not delete set: " + error.message);
-  }
-}
-
-
-/* BUTTONS AND SEARCH EVENTS */
-
-$("themeSearch").addEventListener("input", renderThemes);
-$("setSearch").addEventListener("input", renderSets);
-
-$("allSetsButton").addEventListener("click", openAllSets);
-$("backButton").addEventListener("click", goHome);
-
-$("addSetButton").addEventListener("click", showAddModal);
-$("addSetButton2").addEventListener("click", showAddModal);
-
-$("cancelButton").addEventListener("click", () => {
-  $("setModal").classList.add("hidden");
-});
-
-$("setModal").addEventListener("click", event => {
-  if (event.target === $("setModal")) {
-    $("setModal").classList.add("hidden");
-  }
-});
-
-renderThemes();
-
+/* Modal close buttons */
+document.querySelectorAll("[data-close]").forEach(b=>b.onclick=()=>closeModal(b.dataset.close));
+document.querySelectorAll(".modal").forEach(m=>m.addEventListener("click",e=>{if(e.target===m)closeModal(m.id)}));
 </script>
 </body>
 </html>
