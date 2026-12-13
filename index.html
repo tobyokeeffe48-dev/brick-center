@@ -4,7 +4,9 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#090b10">
 <title>The Brick Center | LEGO Collection</title>
+
 <style>
 :root {
   --bg:#090b10;
@@ -17,240 +19,736 @@
   --line:#293142;
   --green:#43d69a;
 }
+
 *{box-sizing:border-box}
-body {
-  margin:0;background:
-  radial-gradient(ellipse at 10% 0%,#40101855,transparent 38%),
-  radial-gradient(ellipse at 100% 30%,#25345b33,transparent 35%),
-  var(--bg);
-  color:var(--white);font-family:Arial,Helvetica,sans-serif;
-  min-height:100vh;
+
+html {
+  scroll-behavior:smooth;
 }
+
+body {
+  margin:0;
+  background:
+    radial-gradient(ellipse at 10% 0%,#40101855,transparent 38%),
+    radial-gradient(ellipse at 100% 30%,#25345b33,transparent 35%),
+    var(--bg);
+  color:var(--white);
+  font-family:Arial,Helvetica,sans-serif;
+  min-height:100vh;
+  -webkit-font-smoothing:antialiased;
+  letter-spacing:.1px;
+}
+
 button,input,select,textarea{font:inherit}
 button{cursor:pointer}
 button:disabled{opacity:.5;cursor:not-allowed}
+
 header {
-  position:relative;overflow:hidden;
-  padding:24px 20px 20px;
+  position:sticky;
+  top:0;
+  z-index:15;
+  overflow:hidden;
+  padding:19px 20px;
   background:linear-gradient(110deg,#690d18,#d7192d 55%,#87101c);
   border-bottom:3px solid var(--yellow);
+  box-shadow:0 8px 30px #0007;
+  backdrop-filter:blur(15px);
 }
+
 header:after {
-  content:"";position:absolute;width:250px;height:250px;
-  border:35px solid #ffffff0c;border-radius:50%;
-  right:5%;top:-150px;
+  content:"";
+  position:absolute;
+  width:250px;
+  height:250px;
+  border:35px solid #ffffff0c;
+  border-radius:50%;
+  right:5%;
+  top:-150px;
+  pointer-events:none;
 }
+
 .header-inner {
-  max-width:1400px;margin:auto;display:flex;
-  align-items:center;justify-content:space-between;gap:15px;
-  position:relative;z-index:1;
+  max-width:1400px;
+  margin:auto;
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  gap:15px;
+  position:relative;
+  z-index:1;
 }
-.brand{display:flex;align-items:center;gap:13px}
+
+.brand {
+  display:flex;
+  align-items:center;
+  gap:13px;
+}
+
 .brand-icon {
-  width:52px;height:52px;border-radius:15px;
-  display:grid;place-items:center;background:var(--yellow);
-  color:#171717;font-size:29px;box-shadow:0 5px 0 #9b6900;
+  width:52px;
+  height:52px;
+  border-radius:15px;
+  display:grid;
+  place-items:center;
+  background:var(--yellow);
+  color:#171717;
+  font-size:29px;
+  box-shadow:0 5px 0 #9b6900;
+  transition:transform .3s ease,box-shadow .3s ease;
 }
-.brand h1{margin:0;font-size:clamp(23px,4vw,36px);letter-spacing:1px}
-.brand p{margin:5px 0 0;color:#ffe5e5;font-size:13px}
-.header-right{text-align:right;font-size:12px;color:#ffe5e5}
-.header-right strong{display:block;color:var(--yellow);font-size:14px}
+
+.brand:hover .brand-icon {
+  transform:rotate(-7deg) scale(1.06);
+  box-shadow:0 8px 0 #9b6900;
+}
+
+.brand h1 {
+  margin:0;
+  font-size:clamp(23px,4vw,36px);
+  letter-spacing:1px;
+}
+
+.brand p {
+  margin:5px 0 0;
+  color:#ffe5e5;
+  font-size:13px;
+}
+
+.header-right {
+  text-align:right;
+  font-size:12px;
+  color:#ffe5e5;
+}
+
+.header-right strong {
+  display:block;
+  color:var(--yellow);
+  font-size:14px;
+}
+
 #loginScreen {
-  max-width:420px;margin:70px auto;padding:28px;
-  background:var(--panel);border:1px solid var(--line);
-  border-top:4px solid var(--yellow);border-radius:18px;
-  text-align:center;box-shadow:0 20px 70px #0008;
+  max-width:420px;
+  margin:70px auto;
+  padding:28px;
+  background:var(--panel);
+  border:1px solid var(--line);
+  border-top:4px solid var(--yellow);
+  border-radius:20px;
+  text-align:center;
+  box-shadow:0 20px 70px #0008;
+  animation:modalEnter .4s ease;
 }
+
 #loginScreen h2{color:var(--yellow)}
 #app{display:none}
-.shell{max-width:1450px;margin:auto;padding:20px}
-.layout{display:grid;grid-template-columns:235px minmax(0,1fr);gap:20px}
+
+.shell {
+  max-width:1450px;
+  margin:auto;
+  padding:30px 20px 50px;
+}
+
+.layout {
+  display:grid;
+  grid-template-columns:235px minmax(0,1fr);
+  gap:22px;
+}
+
 .sidebar {
-  background:#111722;border:1px solid var(--line);
-  border-radius:17px;padding:14px;height:max-content;
-  position:sticky;top:15px;
+  background:#111722;
+  border:1px solid var(--line);
+  border-radius:18px;
+  padding:14px;
+  height:max-content;
+  position:sticky;
+  top:105px;
+  box-shadow:0 12px 35px #0004;
+  backdrop-filter:blur(12px);
 }
+
 .side-label {
-  color:#687489;font-size:10px;font-weight:bold;
-  letter-spacing:1.8px;padding:14px 10px 7px;
+  color:#687489;
+  font-size:10px;
+  font-weight:bold;
+  letter-spacing:1.8px;
+  padding:14px 10px 7px;
 }
+
 .nav-btn {
-  width:100%;display:flex;align-items:center;gap:11px;
-  text-align:left;background:transparent;color:#b7c0ce;
-  border:1px solid transparent;padding:12px;border-radius:10px;
-  margin:2px 0;font-weight:bold;
+  width:100%;
+  display:flex;
+  align-items:center;
+  gap:11px;
+  text-align:left;
+  background:transparent;
+  color:#b7c0ce;
+  border:1px solid transparent;
+  padding:12px;
+  border-radius:11px;
+  margin:2px 0;
+  font-weight:bold;
+  transition:background .25s ease,border-color .25s ease,
+    color .25s ease,transform .25s ease;
 }
-.nav-btn:hover,.nav-btn.active {
+
+.nav-btn:hover {
+  transform:translateX(4px);
+  background:#ffffff09;
+}
+
+.nav-btn.active {
   background:linear-gradient(100deg,#9e182555,#ed263422);
-  border-color:#ed263455;color:white;
+  border-color:#ed263455;
+  color:white;
+  box-shadow:inset 3px 0 var(--yellow);
 }
-.nav-btn .ico{width:23px;text-align:center;font-size:17px}
+
+.nav-btn .ico {
+  width:23px;
+  text-align:center;
+  font-size:17px;
+}
+
 .nav-btn.active .ico{color:var(--yellow)}
+
 .main-content{min-width:0}
+
 .topline {
-  display:flex;justify-content:space-between;align-items:center;
-  gap:12px;margin:0 0 18px;flex-wrap:wrap;
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+  gap:12px;
+  margin:0 0 18px;
+  flex-wrap:wrap;
 }
-.welcome h2{margin:0;font-size:24px}
-.welcome p{margin:5px 0;color:var(--muted);font-size:13px}
+
+.welcome h2 {
+  margin:0;
+  font-size:25px;
+  letter-spacing:-.5px;
+}
+
+.welcome p {
+  margin:5px 0;
+  color:var(--muted);
+  font-size:13px;
+}
+
 .pill {
-  display:inline-flex;align-items:center;gap:7px;
-  padding:8px 11px;border:1px solid var(--line);
-  background:#111722;border-radius:30px;color:#c6d0df;font-size:12px;
+  display:inline-flex;
+  align-items:center;
+  gap:7px;
+  padding:8px 11px;
+  border:1px solid var(--line);
+  background:#111722;
+  border-radius:30px;
+  color:#c6d0df;
+  font-size:12px;
 }
-.dot{width:7px;height:7px;background:var(--green);border-radius:50%}
+
+.dot {
+  width:7px;
+  height:7px;
+  background:var(--green);
+  border-radius:50%;
+  box-shadow:0 0 9px #43d69a88;
+}
+
 .btn {
-  border:0;border-radius:9px;padding:11px 15px;
-  background:var(--red);color:white;font-weight:bold;
-  transition:.18s;box-shadow:0 3px 0 #7d101a;
+  border:0;
+  border-radius:10px;
+  padding:11px 16px;
+  background:var(--red);
+  color:white;
+  font-weight:bold;
+  transition:transform .2s ease,filter .2s ease,box-shadow .2s ease;
+  box-shadow:0 3px 0 #7d101a;
 }
-.btn:hover{filter:brightness(1.15);transform:translateY(-1px)}
-.btn.yellow{background:var(--yellow);color:#171717;box-shadow:0 3px 0 #9b7600}
-.btn.ghost{background:#252e3d;box-shadow:none;border:1px solid var(--line)}
-.btn.green{background:#16875f;box-shadow:0 3px 0 #07533a}
-.btn.small{padding:8px 10px;font-size:12px}
-.btn.danger{background:#85202b;box-shadow:none}
+
+.btn:hover {
+  transform:translateY(-3px);
+  filter:brightness(1.12);
+}
+
+.btn:active {
+  transform:translateY(0) scale(.97);
+}
+
+.btn.yellow {
+  background:var(--yellow);
+  color:#171717;
+  box-shadow:0 3px 0 #9b7600;
+}
+
+.btn.ghost {
+  background:#252e3d;
+  box-shadow:none;
+  border:1px solid var(--line);
+}
+
+.btn.green {
+  background:#16875f;
+  box-shadow:0 3px 0 #07533a;
+}
+
+.btn.small {
+  padding:8px 11px;
+  font-size:12px;
+}
+
+.btn.danger {
+  background:#85202b;
+  box-shadow:none;
+}
+
 .cards {
-  display:grid;grid-template-columns:repeat(4,minmax(0,1fr));
-  gap:13px;margin:15px 0 22px;
+  display:grid;
+  grid-template-columns:repeat(4,minmax(0,1fr));
+  gap:14px;
+  margin:16px 0 23px;
 }
+
 .stat {
   background:linear-gradient(145deg,#1b2331,#111722);
-  border:1px solid var(--line);border-radius:15px;
-  padding:17px;position:relative;overflow:hidden;
+  border:1px solid var(--line);
+  border-radius:17px;
+  padding:18px;
+  position:relative;
+  overflow:hidden;
+  box-shadow:0 8px 25px #0003;
+  transition:transform .25s ease,border-color .25s ease;
 }
+
+.stat:hover {
+  transform:translateY(-5px);
+  border-color:#59657a;
+}
+
 .stat:after {
-  content:"";position:absolute;width:80px;height:80px;
-  border-radius:50%;right:-30px;top:-30px;background:#ffffff08;
+  content:"";
+  position:absolute;
+  width:80px;
+  height:80px;
+  border-radius:50%;
+  right:-30px;
+  top:-30px;
+  background:#ffffff08;
 }
-.stat .symbol{font-size:20px}
+
+.stat .symbol{font-size:21px}
 .stat .number{font-size:29px;font-weight:800;margin:12px 0 4px}
 .stat .caption{color:var(--muted);font-size:12px}
 .stat.red .number{color:#ff6670}
 .stat.yellow .number{color:var(--yellow)}
 .stat.green .number{color:var(--green)}
 .stat.blue .number{color:#7bb9ff}
+
 .panel {
   background:linear-gradient(145deg,#171e2a,#111722);
-  border:1px solid var(--line);border-radius:16px;
-  padding:18px;margin-bottom:17px;min-width:0;
+  border:1px solid var(--line);
+  border-radius:18px;
+  padding:19px;
+  margin-bottom:18px;
+  min-width:0;
+  box-shadow:0 8px 25px #0002;
+  transition:border-color .25s ease,box-shadow .25s ease;
 }
+
+.panel:hover {
+  border-color:#414d62;
+  box-shadow:0 12px 35px #0004;
+}
+
 .panel-head {
-  display:flex;justify-content:space-between;align-items:center;
-  gap:10px;margin-bottom:15px;flex-wrap:wrap;
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+  gap:10px;
+  margin-bottom:15px;
+  flex-wrap:wrap;
 }
+
 .panel-head h3{margin:0;font-size:16px}
 .panel-head p{margin:5px 0 0;color:var(--muted);font-size:12px}
+
 .section-title {
-  display:flex;justify-content:space-between;align-items:center;
-  gap:10px;margin:22px 0 13px;flex-wrap:wrap;
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+  gap:10px;
+  margin:30px 0 14px;
+  flex-wrap:wrap;
 }
-.section-title h2{font-size:20px;margin:0}
+
+.section-title h2 {
+  font-size:20px;
+  margin:0;
+  letter-spacing:-.4px;
+}
+
 .muted{color:var(--muted)}
 .small-text{font-size:12px;color:var(--muted)}
+
 .grid {
-  display:grid;grid-template-columns:repeat(auto-fill,minmax(175px,1fr));
-  gap:14px;
+  display:grid;
+  grid-template-columns:repeat(auto-fill,minmax(175px,1fr));
+  gap:15px;
 }
+
 .theme-card {
-  background:#171e2a;border:1px solid var(--line);
-  border-radius:14px;overflow:hidden;cursor:pointer;
-  transition:.2s;
+  background:#171e2a;
+  border:1px solid var(--line);
+  border-radius:15px;
+  overflow:hidden;
+  cursor:pointer;
+  transition:transform .25s ease,border-color .25s ease,box-shadow .25s ease;
 }
-.theme-card:hover{transform:translateY(-4px);border-color:var(--yellow);box-shadow:0 12px 30px #0005}
+
+.theme-card:hover {
+  transform:translateY(-6px);
+  border-color:var(--yellow);
+  box-shadow:0 16px 35px #0006;
+}
+
 .theme-card img {
-  width:100%;height:125px;object-fit:contain;background:#222a37;
+  width:100%;
+  height:125px;
+  object-fit:contain;
+  background:#222a37;
+  transition:transform .4s ease;
 }
+
+.theme-card:hover img{transform:scale(1.045)}
 .theme-card h3{font-size:14px;margin:0;padding:12px 12px 5px}
 .theme-card p{font-size:11px;color:var(--muted);padding:0 12px 12px;margin:0}
+
 .set-card {
-  background:#171e2a;border:1px solid var(--line);
-  border-radius:14px;overflow:hidden;min-width:0;
+  background:#171e2a;
+  border:1px solid var(--line);
+  border-radius:15px;
+  overflow:hidden;
+  min-width:0;
+  box-shadow:0 8px 25px #0002;
+  transition:transform .25s ease,border-color .25s ease,box-shadow .25s ease;
 }
+
+.set-card:hover {
+  transform:translateY(-6px);
+  border-color:var(--yellow);
+  box-shadow:0 16px 35px #0006;
+}
+
 .set-card img {
-  width:100%;height:165px;object-fit:contain;background:#222a37;
+  width:100%;
+  height:165px;
+  object-fit:contain;
+  background:#222a37;
+  padding:10px;
+  transition:transform .4s ease;
 }
-.set-info{padding:13px}
-.set-info h3{font-size:14px;margin:0 0 9px;line-height:1.4}
-.set-info p{font-size:12px;color:#b4bfce;margin:5px 0}
+
+.set-card:hover img{transform:scale(1.045)}
+
+.set-info{padding:15px}
+.set-info h3{font-size:14px;margin:0 0 9px;line-height:1.5}
+.set-info p{font-size:12px;color:#b4bfce;margin:6px 0;line-height:1.6}
 .set-info .loc{color:var(--yellow);font-weight:bold}
-.set-actions{display:flex;flex-wrap:wrap;gap:5px;margin-top:11px}
+
+.set-actions {
+  display:flex;
+  flex-wrap:wrap;
+  gap:6px;
+  margin-top:12px;
+}
+
 .set-actions .btn{flex:1}
-.toolbar{display:flex;align-items:center;gap:9px;flex-wrap:wrap;margin:12px 0}
+
+.toolbar {
+  display:flex;
+  align-items:center;
+  gap:9px;
+  flex-wrap:wrap;
+  margin:12px 0;
+}
+
 .field {
-  background:#0e141e;border:1px solid #354054;color:white;
-  padding:12px;border-radius:9px;width:100%;outline:none;
+  background:#0e141e;
+  border:1px solid #354054;
+  color:white;
+  padding:12px;
+  border-radius:10px;
+  width:100%;
+  outline:none;
+  transition:border-color .2s ease,box-shadow .2s ease,background .2s ease;
 }
-.field:focus{border-color:var(--yellow);box-shadow:0 0 0 2px #ffd43b22}
+
+.field:hover{border-color:#59657a}
+
+.field:focus {
+  border-color:var(--yellow);
+  box-shadow:0 0 0 3px #ffd43b22;
+  background:#141c29;
+}
+
 .toolbar .field{flex:1;min-width:180px}
-label{display:block;font-size:12px;color:#c5ccda;font-weight:bold;margin:12px 0 5px}
-textarea.field{min-height:75px;resize:vertical}
-.chart-row{display:grid;grid-template-columns:125px 1fr 35px;gap:9px;align-items:center;margin:12px 0;font-size:12px}
-.bar-bg{height:10px;background:#293243;border-radius:20px;overflow:hidden}
-.bar{height:100%;border-radius:20px;background:linear-gradient(90deg,var(--red),var(--yellow))}
-.storage-list{display:grid;grid-template-columns:repeat(auto-fill,minmax(160px,1fr));gap:12px}
-.storage-card {
-  padding:16px;background:#1c2533;border:1px solid #354054;
-  border-radius:13px;cursor:pointer;text-align:left;color:white;
+
+label {
+  display:block;
+  font-size:12px;
+  color:#c5ccda;
+  font-weight:bold;
+  margin:13px 0 6px;
 }
-.storage-card:hover{border-color:var(--yellow)}
+
+textarea.field{min-height:75px;resize:vertical}
+
+.chart-row {
+  display:grid;
+  grid-template-columns:125px 1fr 35px;
+  gap:9px;
+  align-items:center;
+  margin:12px 0;
+  font-size:12px;
+}
+
+.bar-bg {
+  height:10px;
+  background:#293243;
+  border-radius:20px;
+  overflow:hidden;
+}
+
+.bar {
+  height:100%;
+  border-radius:20px;
+  background:linear-gradient(90deg,var(--red),var(--yellow));
+  transition:width .6s ease;
+}
+
+.storage-list {
+  display:grid;
+  grid-template-columns:repeat(auto-fill,minmax(160px,1fr));
+  gap:12px;
+}
+
+.storage-card {
+  padding:17px;
+  background:#1c2533;
+  border:1px solid #354054;
+  border-radius:14px;
+  cursor:pointer;
+  text-align:left;
+  color:white;
+  transition:transform .2s ease,border-color .2s ease,background .2s ease;
+}
+
+.storage-card:hover {
+  transform:translateY(-4px);
+  border-color:var(--yellow);
+  background:#252f40;
+}
+
 .storage-card .box-icon{font-size:25px}
 .storage-card strong{display:block;margin:9px 0 4px}
 .storage-card span{font-size:12px;color:var(--muted)}
+
 .empty {
-  background:#141b26;border:1px dashed #455168;
-  padding:28px;text-align:center;border-radius:13px;
-  color:var(--muted);grid-column:1/-1;
+  background:#141b26;
+  border:1px dashed #455168;
+  padding:40px 25px;
+  text-align:center;
+  border-radius:14px;
+  color:var(--muted);
+  grid-column:1/-1;
+  line-height:1.7;
 }
-.empty strong{display:block;color:white;margin-bottom:7px}
-.tag{display:inline-block;padding:4px 7px;border-radius:5px;background:#333e50;color:#dce3ed;font-size:10px}
+
+.empty strong {
+  display:block;
+  color:white;
+  margin-bottom:7px;
+}
+
+.tag {
+  display:inline-block;
+  padding:4px 7px;
+  border-radius:5px;
+  background:#333e50;
+  color:#dce3ed;
+  font-size:10px;
+}
+
 .tag.yellow{background:#5a4814;color:#ffe48b}
 .tag.green{background:#104b3a;color:#8df0c5}
+
 .hidden{display:none!important}
+
 .modal {
-  position:fixed;inset:0;background:#000b;z-index:20;
-  display:flex;align-items:center;justify-content:center;padding:15px;
+  position:fixed;
+  inset:0;
+  background:#000c;
+  z-index:20;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  padding:15px;
+  backdrop-filter:blur(8px);
+  animation:fadeIn .2s ease;
 }
+
 .modal-box {
-  width:100%;max-width:490px;max-height:92vh;overflow:auto;
-  background:#171e2a;border:1px solid #4b566a;
-  border-top:4px solid var(--yellow);border-radius:16px;padding:21px;
-  box-shadow:0 20px 80px #000b;
+  width:100%;
+  max-width:490px;
+  max-height:92vh;
+  overflow:auto;
+  background:#171e2a;
+  border:1px solid #4b566a;
+  border-top:4px solid var(--yellow);
+  border-radius:18px;
+  padding:22px;
+  box-shadow:0 25px 90px #000b;
+  animation:modalEnter .25s ease;
 }
+
 .modal-box h2{margin:0 0 7px;color:var(--yellow)}
 .modal-box .sub{color:var(--muted);font-size:12px;margin:0 0 15px}
-.modal-actions{display:flex;gap:8px;margin-top:18px;flex-wrap:wrap}
-.modal-actions button{flex:1}
-#status{font-size:12px;color:var(--green);margin:8px 0}
-footer{text-align:center;color:#667185;padding:25px;font-size:11px}
-.mobile-menu{display:none}
-.instruction-link{color:#ffe17a;text-decoration:none;font-size:12px}
-.instruction-link:hover{text-decoration:underline}
-@media(max-width:900px){
- .layout{grid-template-columns:1fr}
- .sidebar{position:static;display:flex;overflow-x:auto;gap:4px;padding:8px}
- .side-label{display:none}
- .nav-btn{width:auto;white-space:nowrap;margin:0;padding:10px}
- .cards{grid-template-columns:repeat(2,minmax(0,1fr))}
+
+.modal-actions {
+  display:flex;
+  gap:8px;
+  margin-top:18px;
+  flex-wrap:wrap;
 }
-@media(max-width:520px){
- .shell{padding:12px}
- header{padding:17px 12px}
- .brand-icon{width:43px;height:43px}
- .header-right{display:none}
- .cards{gap:9px}
- .stat{padding:13px}
- .stat .number{font-size:24px}
- .grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:9px}
- .theme-card img{height:95px}
- .set-card img{height:115px}
- .set-info{padding:9px}
- .set-info h3{font-size:12px}
- .set-actions .btn{font-size:10px;padding:8px 5px}
- .chart-row{grid-template-columns:90px 1fr 25px}
+
+.modal-actions button{flex:1}
+
+#status {
+  font-size:12px;
+  color:var(--green);
+  margin:8px 0;
+  min-height:15px;
+}
+
+footer {
+  text-align:center;
+  color:#667185;
+  padding:25px;
+  font-size:11px;
+}
+
+.instruction-link {
+  color:#ffe17a;
+  text-decoration:none;
+  font-size:12px;
+}
+
+.instruction-link:hover{text-decoration:underline}
+
+.page {
+  animation:pageEnter .3s ease;
+}
+
+@keyframes fadeIn {
+  from{opacity:0}
+  to{opacity:1}
+}
+
+@keyframes modalEnter {
+  from{opacity:0;transform:translateY(18px) scale(.98)}
+  to{opacity:1;transform:translateY(0) scale(1)}
+}
+
+@keyframes pageEnter {
+  from{opacity:0;transform:translateY(9px)}
+  to{opacity:1;transform:translateY(0)}
+}
+
+#page-dashboard > .panel:first-child {
+  box-shadow:0 15px 40px #0005;
+  border-radius:20px;
+  position:relative;
+  overflow:hidden;
+}
+
+#page-dashboard > .panel:first-child h2 {
+  letter-spacing:-.8px;
+}
+
+#page-dashboard > .panel:first-child .btn {
+  border-radius:30px;
+  padding:13px 20px;
+}
+
+@media(max-width:900px) {
+  .layout{grid-template-columns:1fr}
+
+  .sidebar {
+    position:relative;
+    top:0;
+    display:flex;
+    overflow-x:auto;
+    gap:4px;
+    padding:8px;
+    scrollbar-width:thin;
+  }
+
+  .side-label{display:none}
+
+  .nav-btn {
+    width:auto;
+    white-space:nowrap;
+    margin:0;
+    padding:10px;
+  }
+
+  .nav-btn:hover{transform:translateY(-2px)}
+
+  .cards{grid-template-columns:repeat(2,minmax(0,1fr))}
+}
+
+@media(max-width:520px) {
+  header{padding:14px 12px}
+  .shell{padding:16px 12px 35px}
+  .brand-icon{width:43px;height:43px}
+  .header-right{display:none}
+
+  .cards{gap:9px}
+  .stat{padding:13px}
+  .stat .number{font-size:24px}
+
+  .grid {
+    grid-template-columns:repeat(2,minmax(0,1fr));
+    gap:9px;
+  }
+
+  .theme-card img{height:95px}
+  .set-card img{height:115px}
+  .set-info{padding:11px}
+  .set-info h3{font-size:12px}
+  .set-actions .btn{font-size:10px;padding:8px 5px}
+
+  .panel {
+    padding:14px;
+    border-radius:14px;
+  }
+
+  .chart-row{grid-template-columns:90px 1fr 25px}
+
+  .stat:hover,.set-card:hover,.theme-card:hover {
+    transform:none;
+  }
+}
+
+@media(prefers-reduced-motion:reduce) {
+  *,*::before,*::after {
+    scroll-behavior:auto!important;
+    animation-duration:.01ms!important;
+    transition-duration:.01ms!important;
+  }
 }
 </style>
 </head>
+
 <body>
 
 <header>
@@ -309,7 +807,6 @@ footer{text-align:center;color:#667185;padding:25px;font-size:11px}
 
     <div id="status"></div>
 
-    <!-- DASHBOARD -->
     <section id="page-dashboard" class="page">
      <div class="panel" style="background:linear-gradient(110deg,#60121d,#a91a2a 60%,#29213a);border-color:#a93b46">
       <div style="display:flex;justify-content:space-between;gap:15px;align-items:center;flex-wrap:wrap">
@@ -345,7 +842,6 @@ footer{text-align:center;color:#667185;padding:25px;font-size:11px}
      <div class="grid" id="recentSets"></div>
     </section>
 
-    <!-- COLLECTION -->
     <section id="page-collection" class="page hidden">
      <div class="toolbar">
       <input class="field" id="collectionSearch" placeholder="Search name, set number, theme or location...">
@@ -364,7 +860,6 @@ footer{text-align:center;color:#667185;padding:25px;font-size:11px}
      <div class="grid" id="collectionGrid"></div>
     </section>
 
-    <!-- STORAGE -->
     <section id="page-storage" class="page hidden">
      <div class="panel">
       <div class="panel-head"><div><h3>📦 Your storage locations</h3><p>Every location you've entered for your LEGO sets.</p></div></div>
@@ -379,7 +874,6 @@ footer{text-align:center;color:#667185;padding:25px;font-size:11px}
      </div>
     </section>
 
-    <!-- WISHLIST -->
     <section id="page-wishlist" class="page hidden">
      <div class="panel">
       <div class="panel-head"><div><h3>⭐ LEGO Wishlist</h3><p>Keep track of the sets you'd love to own.</p></div><button class="btn yellow" id="addWish">＋ Add to wishlist</button></div>
@@ -387,7 +881,6 @@ footer{text-align:center;color:#667185;padding:25px;font-size:11px}
      </div>
     </section>
 
-    <!-- MINIFIGURES -->
     <section id="page-figures" class="page hidden">
      <div class="panel">
       <div class="panel-head"><div><h3>🙂 Minifigure collection</h3><p>Track your favourite LEGO characters.</p></div><button class="btn yellow" id="addFigure">＋ Add minifigure</button></div>
@@ -396,7 +889,6 @@ footer{text-align:center;color:#667185;padding:25px;font-size:11px}
      </div>
     </section>
 
-    <!-- DISPLAY -->
     <section id="page-display" class="page hidden">
      <div class="panel">
       <div class="panel-head"><div><h3>🏆 Display shelf</h3><p>Sets marked as displayed in your collection.</p></div></div>
@@ -404,7 +896,6 @@ footer{text-align:center;color:#667185;padding:25px;font-size:11px}
      </div>
     </section>
 
-    <!-- STATISTICS -->
     <section id="page-statistics" class="page hidden">
      <div class="cards">
       <div class="stat red"><div class="symbol">🧱</div><div class="number" id="statsTotal">0</div><div class="caption">Sets collected</div></div>
@@ -427,7 +918,6 @@ footer{text-align:center;color:#667185;padding:25px;font-size:11px}
  </div>
 </div>
 
-<!-- SET MODAL -->
 <div class="modal hidden" id="setModal">
  <div class="modal-box">
   <h2 id="setModalTitle">Add LEGO set</h2>
@@ -448,7 +938,6 @@ footer{text-align:center;color:#667185;padding:25px;font-size:11px}
  </div>
 </div>
 
-<!-- WISHLIST MODAL -->
 <div class="modal hidden" id="wishModal">
  <div class="modal-box">
   <h2>Add to wishlist ⭐</h2><p class="sub">Save a set you'd like to get.</p>
@@ -463,7 +952,6 @@ footer{text-align:center;color:#667185;padding:25px;font-size:11px}
  </div>
 </div>
 
-<!-- FIGURE MODAL -->
 <div class="modal hidden" id="figureModal">
  <div class="modal-box">
   <h2>Add minifigure 🙂</h2><p class="sub">Keep track of the minifigures you own.</p>
@@ -486,13 +974,14 @@ import {getAuth,GoogleAuthProvider,signInWithPopup,signOut,onAuthStateChanged} f
 import {getFirestore,collection,addDoc,updateDoc,deleteDoc,doc,onSnapshot,serverTimestamp} from "https://www.gstatic.com/firebasejs/11.6.0/firebase-firestore.js";
 
 const firebaseConfig={
- apiKey:"AIzaSyD4gt2VdQdFSm6Sso7IPgJh8aACSCz5I84",
+ apiKey:"AIzaSyD4gtV2dQdFSm6Sso7IPgJh8aACSCz5I84",
  authDomain:"the-brick-center.firebaseapp.com",
  projectId:"the-brick-center",
  storageBucket:"the-brick-center.firebasestorage.app",
  messagingSenderId:"42538950014",
  appId:"1:42538950014:web:7560c07a93bd89f7ebe72f"
 };
+
 const firebaseApp=initializeApp(firebaseConfig);
 const auth=getAuth(firebaseApp);
 const db=getFirestore(firebaseApp);
@@ -504,6 +993,7 @@ const themes=[
  "Marvel","Minecraft","Minifigures","NINJAGO","Speed Champions",
  "Star Wars","Technic","Christmas"
 ];
+
 const themeImages={
  "Architecture":"21061","LEGO Art":"31209","Batman":"76271",
  "Botanicals":"10369","City":"60440","Creator 3in1":"31154",
@@ -513,7 +1003,9 @@ const themeImages={
  "Speed Champions":"76919","Star Wars":"75394","Technic":"42177",
  "Christmas":"40499"
 };
+
 const $=id=>document.getElementById(id);
+
 let user=null,sets=[],wishes=[],figures=[];
 let stops=[],editingSet=null,storageFilter=null;
 
@@ -522,23 +1014,36 @@ function status(message,error=false){
  $("status").style.color=error?"#ff7b85":"#43d69a";
  $("syncStatus").textContent=error?"Sync issue":"Live sync";
 }
+
 function safe(value){
- return String(value??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+ return String(value??"").replace(/[&<>"']/g,c=>({
+  "&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"
+ }[c]));
 }
-function clean(value){return String(value??"").toLowerCase().trim().replace(/\s+/g," ")}
-function money(value){return "$"+Number(value||0).toLocaleString("en-AU",{maximumFractionDigits:2})}
+
+function clean(value){
+ return String(value??"").toLowerCase().trim().replace(/\s+/g," ");
+}
+
+function money(value){
+ return "$"+Number(value||0).toLocaleString("en-AU",{maximumFractionDigits:2});
+}
+
 function imgSet(set){
  if(set.image && /^https?:\/\//i.test(set.image))return set.image;
  if(set.number)return "https://images.brickset.com/sets/images/"+encodeURIComponent(set.number)+"-1.jpg";
  return "";
 }
+
 function imgTheme(theme){
  return themeImages[theme]?"https://images.brickset.com/sets/images/"+themeImages[theme]+"-1.jpg":"";
 }
+
 function ref(name){return collection(db,"users",user.uid,name)}
 function setRef(id){return doc(db,"users",user.uid,"sets",id)}
 function wishRef(id){return doc(db,"users",user.uid,"wishlist",id)}
 function figureRef(id){return doc(db,"users",user.uid,"minifigures",id)}
+
 function openModal(id){$(id).classList.remove("hidden")}
 function closeModal(id){$(id).classList.add("hidden")}
 
@@ -550,69 +1055,100 @@ function fillThemeSelects(){
 }
 fillThemeSelects();
 
-/* Sign in */
+/* SIGN IN */
+
 $("googleButton").onclick=async()=>{
  $("loginMessage").textContent="Opening Google sign-in...";
- try{await signInWithPopup(auth,provider)}
- catch(e){console.error(e);$("loginMessage").textContent="Sign-in problem: "+e.message}
+ try{
+  await signInWithPopup(auth,provider);
+ }catch(e){
+  console.error(e);
+  $("loginMessage").textContent="Sign-in problem: "+e.message;
+ }
 };
+
 $("passcodeButton").onclick=()=>{
  if($("passcodeInput").value==="2903"){
   sessionStorage.setItem("brickCenterUnlocked","yes");
   unlock();
- }else $("loginMessage").textContent="Incorrect passcode.";
+ }else{
+  $("loginMessage").textContent="Incorrect passcode.";
+ }
 };
-$("passcodeInput").addEventListener("keydown",e=>{if(e.key==="Enter")$("passcodeButton").click()});
+
+$("passcodeInput").addEventListener("keydown",e=>{
+ if(e.key==="Enter")$("passcodeButton").click();
+});
+
 $("signOutButton").onclick=async()=>{
  sessionStorage.removeItem("brickCenterUnlocked");
  stops.forEach(s=>s&&s());
  stops=[];
  await signOut(auth);
 };
+
 onAuthStateChanged(auth,u=>{
  user=u;
+
  if(!u){
-  stops.forEach(s=>s&&s());stops=[];
-  $("app").style.display="none";$("loginScreen").style.display="block";
+  stops.forEach(s=>s&&s());
+  stops=[];
+  $("app").style.display="none";
+  $("loginScreen").style.display="block";
   $("passcodeArea").classList.add("hidden");
   sessionStorage.removeItem("brickCenterUnlocked");
   return;
  }
+
  $("passcodeArea").classList.remove("hidden");
  $("loginMessage").textContent="Signed in as "+u.email;
+
  if(sessionStorage.getItem("brickCenterUnlocked")==="yes")unlock();
 });
+
 function unlock(){
  $("loginScreen").style.display="none";
  $("app").style.display="block";
  startListeners();
 }
 
-/* Live Firestore listeners */
+/* FIREBASE LIVE SYNC */
+
 function startListeners(){
- stops.forEach(s=>s&&s());stops=[];
+ stops.forEach(s=>s&&s());
+ stops=[];
  status("Connecting to Firebase...");
+
  const specs=[
   ["sets",data=>{sets=data;refresh()}],
   ["wishlist",data=>{wishes=data;refresh()}],
   ["minifigures",data=>{figures=data;refresh()}]
  ];
+
  specs.forEach(([name,callback])=>{
   const stop=onSnapshot(ref(name),snap=>{
    callback(snap.docs.map(d=>({id:d.id,...d.data()})));
    status("Your collection is synced");
   },err=>{
-   console.error(err);status("Database error: "+err.message,true);
+   console.error(err);
+   status("Database error: "+err.message,true);
   });
   stops.push(stop);
  });
 }
+
 function refresh(){
- renderDashboard();renderCollection();renderStorage();
- renderWishlist();renderFigures();renderDisplay();renderStatistics();
+ renderDashboard();
+ renderCollection();
+ renderStorage();
+ renderWishlist();
+ renderFigures();
+ renderDisplay();
+ renderStatistics();
 }
 
-/* Navigation */
+/* NAVIGATION */
+
 const pageInfo={
  dashboard:["Collector Dashboard","Your LEGO universe at a glance."],
  collection:["My Collection","Every set in your LEGO collection."],
@@ -622,23 +1158,48 @@ const pageInfo={
  display:["Display Shelf","The sets you have on display."],
  statistics:["Collection Statistics","Numbers, themes and collection value."]
 };
+
 function go(page){
- document.querySelectorAll(".page").forEach(p=>p.classList.add("hidden"));
- $("page-"+page).classList.remove("hidden");
- document.querySelectorAll(".nav-btn[data-page]").forEach(b=>b.classList.toggle("active",b.dataset.page===page));
+ if(!pageInfo[page])return;
+
+ document.querySelectorAll(".page").forEach(p=>{
+  p.classList.add("hidden");
+ });
+
+ const selectedPage=$("page-"+page);
+
+ if(selectedPage){
+  selectedPage.classList.remove("hidden");
+ }
+
+ document.querySelectorAll(".nav-btn[data-page]").forEach(b=>{
+  b.classList.toggle("active",b.dataset.page===page);
+ });
+
  $("pageHeading").textContent=pageInfo[page][0];
  $("pageSubheading").textContent=pageInfo[page][1];
-}
-document.querySelectorAll(".nav-btn[data-page]").forEach(b=>b.onclick=()=>go(b.dataset.page));
-document.querySelectorAll("[data-goto]").forEach(b=>b.onclick=()=>go(b.dataset.goto));
 
-/* Set cards */
+ window.scrollTo({top:0,behavior:"smooth"});
+}
+
+document.querySelectorAll(".nav-btn[data-page]").forEach(b=>{
+ b.onclick=()=>go(b.dataset.page);
+});
+
+document.querySelectorAll("[data-goto]").forEach(b=>{
+ b.onclick=()=>go(b.dataset.goto);
+});
+
+/* SET CARDS */
+
 function setCard(s){
  const image=imgSet(s);
+
  const instructions=s.number?
   `<a class="instruction-link" target="_blank" rel="noopener" href="https://www.lego.com/en-au/service/buildinginstructions/${encodeURIComponent(s.number)}">📖 Building instructions ↗</a>`:"";
+
  return `<article class="set-card">
- ${image?`<img src="${safe(image)}" alt="${safe(s.name)}" onerror="this.style.display='none'">`:""}
+ ${image?`<img src="${safe(image)}" alt="${safe(s.name)}" loading="lazy" onerror="this.style.display='none'">`:""}
  <div class="set-info">
   <h3>${safe(s.name)}</h3>
   <p>${safe(s.theme||"No theme")}${s.number?" • #"+safe(s.number):""}</p>
@@ -653,219 +1214,470 @@ function setCard(s){
   </div>
  </div></article>`;
 }
+
 function wireSetButtons(root){
- root.querySelectorAll("[data-edit]").forEach(b=>b.onclick=()=>editSet(b.dataset.edit));
- root.querySelectorAll("[data-delete]").forEach(b=>b.onclick=()=>deleteSet(b.dataset.delete));
+ root.querySelectorAll("[data-edit]").forEach(b=>{
+  b.onclick=()=>editSet(b.dataset.edit);
+ });
+
+ root.querySelectorAll("[data-delete]").forEach(b=>{
+  b.onclick=()=>deleteSet(b.dataset.delete);
+ });
 }
+
 function renderSetGrid(target,list,emptyTitle="No sets yet"){
- $(target).innerHTML=list.length?list.map(setCard).join(""):`<div class="empty"><strong>${emptyTitle}</strong>Add a LEGO set to see it here.</div>`;
+ $(target).innerHTML=list.length?
+  list.map(setCard).join(""):
+  `<div class="empty"><strong>${emptyTitle}</strong>Add a LEGO set to see it here.</div>`;
+
  wireSetButtons($(target));
 }
 
-/* Dashboard */
+/* DASHBOARD */
+
 function renderDashboard(){
  $("statSets").textContent=sets.length;
- $("statPieces").textContent=sets.reduce((n,s)=>n+Number(s.pieces||0),0).toLocaleString();
- $("statThemes").textContent=new Set(sets.map(s=>s.theme).filter(Boolean)).size;
+
+ $("statPieces").textContent=sets.reduce((n,s)=>
+  n+Number(s.pieces||0),0).toLocaleString();
+
+ $("statThemes").textContent=new Set(
+  sets.map(s=>s.theme).filter(Boolean)
+ ).size;
+
  $("statWishlist").textContent=wishes.length;
+
  const recent=[...sets].sort((a,b)=>timestamp(b)-timestamp(a)).slice(0,4);
+
  renderSetGrid("recentSets",recent,"Your collection is waiting");
+
  const counts=themeCounts().slice(0,7);
- $("dashboardChart").innerHTML=counts.length?counts.map(([name,count])=>chartRow(name,count,sets.length)).join(""):'<div class="empty">Add sets to see your theme chart.</div>';
-}
-function timestamp(s){return s?.createdAt?.seconds||s?.updatedAt?.seconds||0}
-function themeCounts(){
- const map={};sets.forEach(s=>{const t=s.theme||"Other";map[t]=(map[t]||0)+1});
- return Object.entries(map).sort((a,b)=>b[1]-a[1]);
-}
-function chartRow(name,count,total){
- const width=total?Math.max(3,count/total*100):0;
- return `<div class="chart-row"><span>${safe(name)}</span><div class="bar-bg"><div class="bar" style="width:${width}%"></div></div><strong>${count}</strong></div>`;
+
+ $("dashboardChart").innerHTML=counts.length?
+  counts.map(([name,count])=>chartRow(name,count,sets.length)).join(""):
+  '<div class="empty">Add sets to see your theme chart.</div>';
 }
 
-/* Collection */
+function timestamp(s){
+ return s?.createdAt?.seconds||s?.updatedAt?.seconds||0;
+}
+
+function themeCounts(){
+ const map={};
+
+ sets.forEach(s=>{
+  const t=s.theme||"Other";
+  map[t]=(map[t]||0)+1;
+ });
+
+ return Object.entries(map).sort((a,b)=>b[1]-a[1]);
+}
+
+function chartRow(name,count,total){
+ const width=total?Math.max(3,count/total*100):0;
+
+ return `<div class="chart-row">
+  <span>${safe(name)}</span>
+  <div class="bar-bg"><div class="bar" style="width:${width}%"></div></div>
+  <strong>${count}</strong>
+ </div>`;
+}
+
+/* COLLECTION */
+
 function renderCollection(){
  const q=clean($("collectionSearch").value);
- const theme=$("themeFilter").value,statusValue=$("statusFilter").value;
+ const theme=$("themeFilter").value;
+ const statusValue=$("statusFilter").value;
+
  let list=sets.filter(s=>{
-  const text=[s.name,s.number,s.theme,s.location,s.year,s.status].some(v=>clean(v).includes(q));
+  const text=[s.name,s.number,s.theme,s.location,s.year,s.status]
+   .some(v=>clean(v).includes(q));
+
   return text&&(!theme||s.theme===theme)&&(!statusValue||s.status===statusValue);
  });
+
  list.sort((a,b)=>String(a.name||"").localeCompare(String(b.name||"")));
+
  $("collectionCount").textContent=list.length+" sets found";
+
  renderSetGrid("collectionGrid",list,"No matching LEGO sets");
 }
+
 $("collectionSearch").oninput=renderCollection;
 $("themeFilter").onchange=renderCollection;
 $("statusFilter").onchange=renderCollection;
 
-/* Add/edit sets */
+/* ADD AND EDIT SETS */
+
 function newSet(){
- editingSet=null;$("setForm").reset();
+ editingSet=null;
+ $("setForm").reset();
  $("setModalTitle").textContent="Add LEGO set";
  openModal("setModal");
 }
+
 function editSet(id){
- const s=sets.find(x=>x.id===id);if(!s)return;
+ const s=sets.find(x=>x.id===id);
+ if(!s)return;
+
  editingSet=id;
+
  $("setModalTitle").textContent="Edit LEGO set";
- $("setName").value=s.name||"";$("setTheme").value=s.theme||themes[0];
- $("setNumber").value=s.number||"";$("setYear").value=s.year||"";
- $("setPieces").value=s.pieces??"";$("setValue").value=s.value??"";
- $("setLocation").value=s.location||"";$("setStatus").value=s.status||"Unbuilt";
+ $("setName").value=s.name||"";
+ $("setTheme").value=s.theme||themes[0];
+ $("setNumber").value=s.number||"";
+ $("setYear").value=s.year||"";
+ $("setPieces").value=s.pieces??"";
+ $("setValue").value=s.value??"";
+ $("setLocation").value=s.location||"";
+ $("setStatus").value=s.status||"Unbuilt";
  $("setImage").value=s.image||"";
+
  openModal("setModal");
 }
+
 $("setForm").onsubmit=async e=>{
  e.preventDefault();
+
  const data={
-  name:$("setName").value.trim(),theme:$("setTheme").value,
-  number:$("setNumber").value.trim(),year:$("setYear").value.trim(),
-  pieces:Number($("setPieces").value||0),value:Number($("setValue").value||0),
-  location:$("setLocation").value.trim(),status:$("setStatus").value,
-  image:$("setImage").value.trim(),updatedAt:serverTimestamp()
+  name:$("setName").value.trim(),
+  theme:$("setTheme").value,
+  number:$("setNumber").value.trim(),
+  year:$("setYear").value.trim(),
+  pieces:Number($("setPieces").value||0),
+  value:Number($("setValue").value||0),
+  location:$("setLocation").value.trim(),
+  status:$("setStatus").value,
+  image:$("setImage").value.trim(),
+  updatedAt:serverTimestamp()
  };
+
  try{
-  if(editingSet)await updateDoc(setRef(editingSet),data);
-  else await addDoc(ref("sets"),{...data,createdAt:serverTimestamp()});
-  closeModal("setModal");status("Set saved successfully!");
- }catch(e){console.error(e);alert("Could not save set: "+e.message)}
+  if(editingSet){
+   await updateDoc(setRef(editingSet),data);
+  }else{
+   await addDoc(ref("sets"),{...data,createdAt:serverTimestamp()});
+  }
+
+  closeModal("setModal");
+  status("Set saved successfully!");
+ }catch(e){
+  console.error(e);
+  alert("Could not save set: "+e.message);
+ }
 };
+
 async function deleteSet(id){
- const s=sets.find(x=>x.id===id);if(!s||!confirm("Delete "+s.name+"?"))return;
- try{await deleteDoc(setRef(id));status("Set deleted")}
- catch(e){alert("Could not delete set: "+e.message)}
+ const s=sets.find(x=>x.id===id);
+ if(!s||!confirm("Delete "+s.name+"?"))return;
+
+ try{
+  await deleteDoc(setRef(id));
+  status("Set deleted");
+ }catch(e){
+  alert("Could not delete set: "+e.message);
+ }
 }
+
 $("collectionAdd").onclick=newSet;
 $("dashAddSet").onclick=newSet;
 
-/* Storage manager */
+/* STORAGE MANAGER */
+
 function renderStorage(){
  const groups={};
+
  sets.forEach(s=>{
   const location=(s.location||"No location").trim();
+
   if(!groups[location])groups[location]=[];
+
   groups[location].push(s);
  });
+
  const q=clean($("storageSearch").value);
- const names=Object.keys(groups).filter(n=>clean(n).includes(q)).sort((a,b)=>a.localeCompare(b,undefined,{numeric:true}));
- $("storageGrid").innerHTML=names.length?names.map(name=>`
-  <button class="storage-card" data-location="${safe(name)}">
-   <div class="box-icon">📦</div><strong>${safe(name)}</strong>
-   <span>${groups[name].length} LEGO sets</span>
-  </button>`).join(""):'<div class="empty"><strong>No storage locations yet</strong>Add a location such as Box 1 when saving a set.</div>';
- $("storageGrid").querySelectorAll("[data-location]").forEach(b=>b.onclick=()=>{
-  storageFilter=b.dataset.location;
-  $("storageDetailTitle").textContent="📦 "+storageFilter;
-  renderStorageSets();
+
+ const names=Object.keys(groups)
+  .filter(n=>clean(n).includes(q))
+  .sort((a,b)=>a.localeCompare(b,undefined,{numeric:true}));
+
+ $("storageGrid").innerHTML=names.length?
+  names.map(name=>`
+   <button class="storage-card" data-location="${safe(name)}">
+    <div class="box-icon">📦</div>
+    <strong>${safe(name)}</strong>
+    <span>${groups[name].length} LEGO sets</span>
+   </button>`).join(""):
+  '<div class="empty"><strong>No storage locations yet</strong>Add a location such as Box 1 when saving a set.</div>';
+
+ $("storageGrid").querySelectorAll("[data-location]").forEach(b=>{
+  b.onclick=()=>{
+   storageFilter=b.dataset.location;
+   $("storageDetailTitle").textContent="📦 "+storageFilter;
+   renderStorageSets();
+  };
  });
+
  if(storageFilter&&!groups[storageFilter])storageFilter=null;
+
  renderStorageSets();
 }
+
 function renderStorageSets(){
- const list=storageFilter?sets.filter(s=>(s.location||"No location").trim()===storageFilter):sets;
+ const list=storageFilter?
+  sets.filter(s=>(s.location||"No location").trim()===storageFilter):
+  sets;
+
  renderSetGrid("storageSets",list,"No sets in this location");
+
  if(!storageFilter)$("storageDetailTitle").textContent="All stored sets";
 }
-$("storageSearch").oninput=renderStorage;
-$("clearStorageFilter").onclick=()=>{storageFilter=null;renderStorageSets();$("storageDetailTitle").textContent="All stored sets"};
 
-/* Wishlist */
+$("storageSearch").oninput=renderStorage;
+
+$("clearStorageFilter").onclick=()=>{
+ storageFilter=null;
+ renderStorageSets();
+ $("storageDetailTitle").textContent="All stored sets";
+};
+
+/* WISHLIST */
+
 function renderWishlist(){
- $("wishlistGrid").innerHTML=wishes.length?wishes.map(w=>`
- <article class="set-card">
-  <div class="set-info">
-   <div style="font-size:30px">⭐</div><h3>${safe(w.name)}</h3>
-   <p>${safe(w.theme||"No theme")}${w.number?" • #"+safe(w.number):""}</p>
-   ${w.price?`<p>Expected price: ${money(w.price)}</p>`:""}
-   ${w.notes?`<p>${safe(w.notes)}</p>`:""}
-   <div class="set-actions">
-    <button class="btn small green" data-purchase="${safe(w.id)}">Add to collection</button>
-    <button class="btn small danger" data-wish-delete="${safe(w.id)}">Remove</button>
+ $("wishlistGrid").innerHTML=wishes.length?
+  wishes.map(w=>`
+  <article class="set-card">
+   <div class="set-info">
+    <div style="font-size:30px">⭐</div>
+    <h3>${safe(w.name)}</h3>
+    <p>${safe(w.theme||"No theme")}${w.number?" • #"+safe(w.number):""}</p>
+    ${w.price?`<p>Expected price: ${money(w.price)}</p>`:""}
+    ${w.notes?`<p>${safe(w.notes)}</p>`:""}
+    <div class="set-actions">
+     <button class="btn small green" data-purchase="${safe(w.id)}">Add to collection</button>
+     <button class="btn small danger" data-wish-delete="${safe(w.id)}">Remove</button>
+    </div>
    </div>
-  </div>
- </article>`).join(""):'<div class="empty"><strong>Your wishlist is empty</strong>Add the LEGO sets you hope to own next.</div>';
- $("wishlistGrid").querySelectorAll("[data-wish-delete]").forEach(b=>b.onclick=()=>deleteWish(b.dataset.wishDelete));
- $("wishlistGrid").querySelectorAll("[data-purchase]").forEach(b=>b.onclick=()=>purchaseWish(b.dataset.purchase));
+  </article>`).join(""):
+  '<div class="empty"><strong>Your wishlist is empty</strong>Add the LEGO sets you hope to own next.</div>';
+
+ $("wishlistGrid").querySelectorAll("[data-wish-delete]").forEach(b=>{
+  b.onclick=()=>deleteWish(b.dataset.wishDelete);
+ });
+
+ $("wishlistGrid").querySelectorAll("[data-purchase]").forEach(b=>{
+  b.onclick=()=>purchaseWish(b.dataset.purchase);
+ });
 }
-$("addWish").onclick=()=>{$("wishForm").reset();openModal("wishModal")};
+
+$("addWish").onclick=()=>{
+ $("wishForm").reset();
+ openModal("wishModal");
+};
+
 $("wishForm").onsubmit=async e=>{
  e.preventDefault();
- const data={name:$("wishName").value.trim(),theme:$("wishTheme").value,number:$("wishNumber").value.trim(),price:Number($("wishPrice").value||0),notes:$("wishNotes").value.trim(),createdAt:serverTimestamp()};
- try{await addDoc(ref("wishlist"),data);closeModal("wishModal");status("Wishlist item saved")}
- catch(e){alert("Could not save wishlist item: "+e.message)}
+
+ const data={
+  name:$("wishName").value.trim(),
+  theme:$("wishTheme").value,
+  number:$("wishNumber").value.trim(),
+  price:Number($("wishPrice").value||0),
+  notes:$("wishNotes").value.trim(),
+  createdAt:serverTimestamp()
+ };
+
+ try{
+  await addDoc(ref("wishlist"),data);
+  closeModal("wishModal");
+  status("Wishlist item saved");
+ }catch(e){
+  alert("Could not save wishlist item: "+e.message);
+ }
 };
+
 async function deleteWish(id){
  if(!confirm("Remove this wishlist item?"))return;
- try{await deleteDoc(wishRef(id))}catch(e){alert(e.message)}
-}
-async function purchaseWish(id){
- const w=wishes.find(x=>x.id===id);if(!w)return;
+
  try{
-  await addDoc(ref("sets"),{name:w.name,theme:w.theme||themes[0],number:w.number||"",year:"",pieces:0,value:w.price||0,location:"",status:"Unbuilt",image:"",createdAt:serverTimestamp(),updatedAt:serverTimestamp()});
   await deleteDoc(wishRef(id));
-  status("Added to your collection!");
- }catch(e){alert("Could not move wishlist item: "+e.message)}
+ }catch(e){
+  alert(e.message);
+ }
 }
 
-/* Minifigures */
+async function purchaseWish(id){
+ const w=wishes.find(x=>x.id===id);
+ if(!w)return;
+
+ try{
+  await addDoc(ref("sets"),{
+   name:w.name,
+   theme:w.theme||themes[0],
+   number:w.number||"",
+   year:"",
+   pieces:0,
+   value:w.price||0,
+   location:"",
+   status:"Unbuilt",
+   image:"",
+   createdAt:serverTimestamp(),
+   updatedAt:serverTimestamp()
+  });
+
+  await deleteDoc(wishRef(id));
+
+  status("Added to your collection!");
+ }catch(e){
+  alert("Could not move wishlist item: "+e.message);
+ }
+}
+
+/* MINIFIGURES */
+
 function renderFigures(){
  const q=clean($("figureSearch").value);
- const list=figures.filter(f=>[f.name,f.theme,f.location,f.notes].some(v=>clean(v).includes(q)));
- $("figureGrid").innerHTML=list.length?list.map(f=>`
- <article class="set-card">
-  ${f.image?`<img src="${safe(f.image)}" alt="${safe(f.name)}" onerror="this.style.display='none'">`:`<div style="height:110px;display:grid;place-items:center;background:#222a37;font-size:45px">🙂</div>`}
-  <div class="set-info"><h3>${safe(f.name)}</h3><p>${safe(f.theme||"No theme")}</p>
-   <p class="loc">📦 ${safe(f.location||"No location")}</p>
-   ${f.notes?`<p>${safe(f.notes)}</p>`:""}
-   <button class="btn danger small" data-figure-delete="${safe(f.id)}">Delete</button>
-  </div>
- </article>`).join(""):'<div class="empty"><strong>No minifigures found</strong>Add a minifigure to start your character collection.</div>';
- $("figureGrid").querySelectorAll("[data-figure-delete]").forEach(b=>b.onclick=()=>deleteFigure(b.dataset.figureDelete));
+
+ const list=figures.filter(f=>
+  [f.name,f.theme,f.location,f.notes].some(v=>clean(v).includes(q))
+ );
+
+ $("figureGrid").innerHTML=list.length?
+  list.map(f=>`
+  <article class="set-card">
+   ${f.image?
+    `<img src="${safe(f.image)}" alt="${safe(f.name)}" loading="lazy" onerror="this.style.display='none'">`:
+    `<div style="height:110px;display:grid;place-items:center;background:#222a37;font-size:45px">🙂</div>`
+   }
+   <div class="set-info">
+    <h3>${safe(f.name)}</h3>
+    <p>${safe(f.theme||"No theme")}</p>
+    <p class="loc">📦 ${safe(f.location||"No location")}</p>
+    ${f.notes?`<p>${safe(f.notes)}</p>`:""}
+    <button class="btn danger small" data-figure-delete="${safe(f.id)}">Delete</button>
+   </div>
+  </article>`).join(""):
+  '<div class="empty"><strong>No minifigures found</strong>Add a minifigure to start your character collection.</div>';
+
+ $("figureGrid").querySelectorAll("[data-figure-delete]").forEach(b=>{
+  b.onclick=()=>deleteFigure(b.dataset.figureDelete);
+ });
 }
-$("addFigure").onclick=()=>{$("figureForm").reset();openModal("figureModal")};
+
+$("addFigure").onclick=()=>{
+ $("figureForm").reset();
+ openModal("figureModal");
+};
+
 $("figureSearch").oninput=renderFigures;
+
 $("figureForm").onsubmit=async e=>{
  e.preventDefault();
- const data={name:$("figureName").value.trim(),theme:$("figureTheme").value,location:$("figureLocation").value.trim(),image:$("figureImage").value.trim(),notes:$("figureNotes").value.trim(),createdAt:serverTimestamp()};
- try{await addDoc(ref("minifigures"),data);closeModal("figureModal");status("Minifigure saved")}
- catch(e){alert("Could not save minifigure: "+e.message)}
+
+ const data={
+  name:$("figureName").value.trim(),
+  theme:$("figureTheme").value,
+  location:$("figureLocation").value.trim(),
+  image:$("figureImage").value.trim(),
+  notes:$("figureNotes").value.trim(),
+  createdAt:serverTimestamp()
+ };
+
+ try{
+  await addDoc(ref("minifigures"),data);
+  closeModal("figureModal");
+  status("Minifigure saved");
+ }catch(e){
+  alert("Could not save minifigure: "+e.message);
+ }
 };
+
 async function deleteFigure(id){
  if(!confirm("Delete this minifigure?"))return;
- try{await deleteDoc(figureRef(id))}catch(e){alert(e.message)}
+
+ try{
+  await deleteDoc(figureRef(id));
+ }catch(e){
+  alert(e.message);
+ }
 }
 
-/* Display shelf */
+/* DISPLAY SHELF */
+
 function renderDisplay(){
- renderSetGrid("displayGrid",sets.filter(s=>s.status==="Displayed"),"No displayed sets yet");
+ renderSetGrid(
+  "displayGrid",
+  sets.filter(s=>s.status==="Displayed"),
+  "No displayed sets yet"
+ );
 }
 
-/* Statistics */
+/* STATISTICS */
+
 function renderStatistics(){
  const pieces=sets.reduce((n,s)=>n+Number(s.pieces||0),0);
  const value=sets.reduce((n,s)=>n+Number(s.value||0),0);
+
  $("statsTotal").textContent=sets.length;
  $("statsPieces").textContent=pieces.toLocaleString();
  $("statsValue").textContent=money(value);
  $("statsFigures").textContent=figures.length;
+
  const counts=themeCounts();
- $("statisticsChart").innerHTML=counts.length?counts.map(([n,c])=>chartRow(n,c,sets.length)).join(""):'<div class="empty">Your chart will appear when you add sets.</div>';
+
+ $("statisticsChart").innerHTML=counts.length?
+  counts.map(([n,c])=>chartRow(n,c,sets.length)).join(""):
+  '<div class="empty">Your chart will appear when you add sets.</div>';
+
  const built=sets.filter(s=>s.status==="Built").length;
  const unbuilt=sets.filter(s=>s.status==="Unbuilt").length;
  const displayed=sets.filter(s=>s.status==="Displayed").length;
- const locations=new Set(sets.map(s=>(s.location||"").trim()).filter(Boolean)).size;
+
+ const locations=new Set(
+  sets.map(s=>(s.location||"").trim()).filter(Boolean)
+ ).size;
+
  $("breakdown").innerHTML=`
-  <div class="chart-row"><span>Built</span><div class="bar-bg"><div class="bar" style="width:${sets.length?built/sets.length*100:0}%"></div></div><strong>${built}</strong></div>
-  <div class="chart-row"><span>Unbuilt</span><div class="bar-bg"><div class="bar" style="width:${sets.length?unbuilt/sets.length*100:0}%"></div></div><strong>${unbuilt}</strong></div>
-  <div class="chart-row"><span>Displayed</span><div class="bar-bg"><div class="bar" style="width:${sets.length?displayed/sets.length*100:0}%"></div></div><strong>${displayed}</strong></div>
+  <div class="chart-row">
+   <span>Built</span>
+   <div class="bar-bg"><div class="bar" style="width:${sets.length?built/sets.length*100:0}%"></div></div>
+   <strong>${built}</strong>
+  </div>
+  <div class="chart-row">
+   <span>Unbuilt</span>
+   <div class="bar-bg"><div class="bar" style="width:${sets.length?unbuilt/sets.length*100:0}%"></div></div>
+   <strong>${unbuilt}</strong>
+  </div>
+  <div class="chart-row">
+   <span>Displayed</span>
+   <div class="bar-bg"><div class="bar" style="width:${sets.length?displayed/sets.length*100:0}%"></div></div>
+   <strong>${displayed}</strong>
+  </div>
   <p class="small-text">Storage locations used: ${locations}</p>
   <p class="small-text">Wishlist items: ${wishes.length}</p>`;
 }
 
-/* Modal close buttons */
-document.querySelectorAll("[data-close]").forEach(b=>b.onclick=()=>closeModal(b.dataset.close));
-document.querySelectorAll(".modal").forEach(m=>m.addEventListener("click",e=>{if(e.target===m)closeModal(m.id)}));
+/* MODAL CONTROLS */
+
+document.querySelectorAll("[data-close]").forEach(b=>{
+ b.onclick=()=>closeModal(b.dataset.close);
+});
+
+document.querySelectorAll(".modal").forEach(m=>{
+ m.addEventListener("click",e=>{
+  if(e.target===m)closeModal(m.id);
+ });
+});
+
+document.addEventListener("keydown",e=>{
+ if(e.key==="Escape"){
+  document.querySelectorAll(".modal").forEach(m=>{
+   closeModal(m.id);
+  });
+ }
+});
 </script>
+
 </body>
 </html>
